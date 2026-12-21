@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-hias: 'Cormorant Garamond', serif;
+  --color-kopi: #120f0d;
+  --color-arang: #1e1814;
+  --color-krem: #f3ece0;
+  --color-aksen: #d9a566;
+  --color-perunggu: #8c5f2b;
+  --color-merah: #b23626;
+  --color-garis: rgb(243 236 224 / 0.14);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { background: var(--color-kopi); color: var(--color-krem); }
+:focus-visible { outline: 2px solid var(--color-aksen); outline-offset: 3px; }
+
+/* Cahaya lampu meja yang lembut di belakang dimsum */
+.latar { background: radial-gradient(ellipse 68% 58% at 50% 48%, #2c2018, var(--color-kopi) 74%); }
+.tema-terang {
+  background: var(--color-krem);
+  color: var(--color-kopi);
+  --warna-garis: rgb(18 15 13 / 0.16);
+}
+
+h1, h2, h3 { font-family: var(--font-hias); letter-spacing: -0.005em; }
+
+/* Kata penekanan: miring, warna kuningan polos */
+.emas { font-style: italic; font-weight: 500; }
+
+input, select { color-scheme: dark; }
+
+/* Muncul pelan saat digulir (diatur muncul.js) */
+[data-muncul='naik'],
+[data-muncul='tirai'] > *,
+[data-muncul='garis'] {
+  transition:
+    opacity 1.2s ease var(--tunda, 0ms),
+    translate 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--tunda, 0ms),
+    scale 2.2s cubic-bezier(0.16, 1, 0.3, 1) var(--tunda, 0ms),
+    clip-path 1.6s cubic-bezier(0.76, 0, 0.24, 1) var(--tunda, 0ms);
+}
+[data-muncul='naik'][data-sembunyi] { opacity: 0; translate: 0 90px; transition: none; }
+[data-muncul='tirai'] > * { clip-path: inset(0); }
+[data-muncul='tirai'] { overflow: clip; }
+[data-muncul='tirai'][data-sembunyi] > * { clip-path: inset(100% 0 0 0); scale: 1.35; transition: none; }
+
+/* Judul naik kata demi kata dari balik garis */
+.kata { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 0.06em 0.16em 0; margin-bottom: -0.16em; }
+.kata > span {
+  display: inline-block;
+  transition: translate 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 140ms), rotate 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 140ms);
+}
+[data-sembunyi] .kata > span { translate: 0 120%; rotate: 6deg; transition: none; }
+
+/* Foto ikut bergeser selama digulir (peramban yang belum mendukung: foto diam) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .geser-foto { scale: 1.18; animation: geser linear both; animation-timeline: view(); }
+  }
+}
+@keyframes geser { from { translate: 0 -7%; } to { translate: 0 7%; } }
+[data-muncul='garis'] { position: relative; }
+[data-muncul='garis']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--warna-garis, var(--color-garis));
+  transform-origin: left;
+  transition: scale 1.4s cubic-bezier(0.7, 0, 0.2, 1) var(--tunda, 0ms);
+}
+[data-muncul='garis'][data-sembunyi] { opacity: 0; translate: 0 60px; transition: none; }
+[data-muncul='garis'][data-sembunyi]::before { scale: 0 1; transition: none; }
+
+/* Jawaban terbuka pelan (peramban yang belum mendukung langsung terbuka) */
+details { interpolate-size: allow-keywords; }
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.45s ease, content-visibility 0.45s allow-discrete;
+}
+details[open]::details-content { block-size: auto; }
+
+/* Angka kalkulator berganti halus */
+.angka { animation: ganti 0.5s ease; }
+@keyframes ganti { from { opacity: 0; translate: 0 10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .angka { animation: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Lembaran kulit pada kartu produk */
+.lembar {
+  background:
+    radial-gradient(circle at 28% 35%, rgb(255 255 255 / 0.9) 0 1px, transparent 2px) 0 0 / 13px 11px,
+    radial-gradient(circle at 35% 28%, #fbeecd, #dfc38b 60%, #9c7a45);
+  box-shadow: 0 18px 30px rgb(0 0 0 / 0.6), inset 0 0 18px rgb(120 80 30 / 0.35);
+}
+
+/* Isi resep masuk lembut tiap kali tabnya diganti. */
+@media (prefers-reduced-motion: no-preference) {
+  .resep-masuk:not([hidden]) { animation: resep-masuk 0.6s ease both; }
+  @keyframes resep-masuk { from { opacity: 0; translate: 0 14px; } }
+}

@@ -1,0 +1,17 @@
+NARASI VIDEO BERKAH JAYA (50 detik)
+Rekam dengan suara santai dan jelas, HP dekat mulut (sejengkal), di ruangan sepi.
+Boleh rekam per baris, supaya mudah diulang. Angka di kiri = kapan baris itu mulai di video.
+
+0:00  Dimsum enak, mulai dari kulitnya.
+0:05  Semua bermula dari budhe, yang jualan sosis solo di pasar.
+0:11  Keluarga mendukung, aku pun ingin punya usaha sendiri.
+0:16  Mesinnya pesanan khusus, harganya mahal, dan jadi sekitar dua bulan.
+0:23  Akhirnya jadi: kulit tipis, lentur, siap dibentuk.
+0:30  Sekarang tantangannya, harga bahan baku yang naik.
+0:36  Sekarang, pesan kulitnya cukup lewat website.
+0:44  Berkah Jaya, kulit lumpia dan dimsum dari Tengaran. Pesan lewat WhatsApp.
+
+Tips:
+- Tiap baris dibaca dalam 3-5 detik, jangan terburu-buru.
+- Beri jeda 1 detik di awal dan akhir tiap rekaman.
+- Kirim ke Claude dalam satu berkas (atau per baris), nanti disinkronkan dengan video.

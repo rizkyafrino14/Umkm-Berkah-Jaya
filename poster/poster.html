@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Poster Karya Lembar Rasa</title>
+<style>
+@font-face { font-family: C; src: url(huruf/cormorant-garamond-latin-500-normal.woff2); font-weight: 500 }
+@font-face { font-family: C; src: url(huruf/cormorant-garamond-latin-500-italic.woff2); font-weight: 500; font-style: italic }
+@font-face { font-family: C; src: url(huruf/cormorant-garamond-latin-600-normal.woff2); font-weight: 600 }
+@font-face { font-family: I; src: url(huruf/inter-latin-wght-normal.woff2); font-weight: 100 900 }
+@page { size: 297mm 420mm; margin: 0 }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { width: 1122.5px; height: 1587.4px; overflow: hidden; background: #17120f; color: #efe7da; font: 14px/1.55 I, sans-serif }
+main { height: 100%; padding: 56px 60px 40px; display: flex; flex-direction: column; justify-content: space-between }
+h1, h2, h3 { font-family: C, serif; font-weight: 500; line-height: 1 }
+em { font-style: italic }
+.atas { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px }
+h1 { font-size: 112px; line-height: .9; white-space: nowrap }
+.atas p { max-width: 330px; font-size: 16px; color: #efe7dabb }
+.atas small { display: block; font-size: 13px; color: #cf9d63; margin-bottom: 8px }
+.utama { position: relative; height: 590px }
+.laptop { position: absolute; left: 0; top: 0; width: 880px; border: 1px solid #efe7da2e; box-shadow: 0 30px 60px #000a }
+.hp { position: absolute; right: 0; bottom: 0; width: 215px; border: 7px solid #070504; border-radius: 30px; box-shadow: 0 30px 60px #000c }
+img { display: block; width: 100% }
+h2 { font-size: 44px }
+.judul { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #efe7da26; padding-bottom: 12px; margin-bottom: 18px }
+.judul span { color: #efe7da99 }
+.tiga { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+figure img { border: 1px solid #efe7da1f }
+figcaption { margin-top: 8px; font: 500 22px C, serif }
+figcaption small { display: block; font: 13px I, sans-serif; color: #efe7da99 }
+.empat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px }
+.empat div { border-top: 2px solid #8f2d20; padding-top: 12px }
+h3 { font-size: 25px; margin-bottom: 8px; line-height: 1.05 }
+.empat p { font-size: 13px; color: #efe7dab0 }
+.bawah { display: flex; gap: 28px; align-items: stretch; border-top: 1px solid #efe7da26; padding-top: 22px }
+.qr { width: 128px; height: 128px; flex: none; border: 1.5px dashed #cf9d63; display: grid; place-items: center; text-align: center; font-size: 12px; color: #cf9d63; padding: 8px }
+.tim { flex: 1; display: flex; flex-direction: column; justify-content: space-between }
+.tim strong { font: 500 30px C, serif }
+.kredit { font-size: 9.5px; color: #efe7da70; line-height: 1.5 }
+</style>
+<main>
+  <header class="atas">
+    <h1>Lembar <em>Rasa</em></h1>
+    <p><small>Karya VibeIT, Informatics Expo UII</small>Landing page untuk UMKM kulit dimsum. Pengunjung mengikuti selembar kulit dari talenan sampai kukusan, lalu memesan lewat WhatsApp.</p>
+  </header>
+
+  <section class="utama">
+    <div class="laptop"><img src="gambar/hero.jpg" alt=""></div>
+    <div class="hp"><img src="gambar/hp.jpg" alt="" style="border-radius:23px"></div>
+  </section>
+
+  <section>
+    <div class="judul"><h2>Konsep: <em>satu lembar, satu cerita</em></h2><span>Adegan 3D berubah mengikuti gulir</span></div>
+    <div class="tiga">
+      <figure><img src="gambar/isi.jpg" alt=""><figcaption>Diisi<small>Isian jatuh ke tengah kulit</small></figcaption></figure>
+      <figure><img src="gambar/kukus.jpg" alt=""><figcaption>Dikukus<small>Dilipat, lalu masuk kukusan bambu</small></figcaption></figure>
+      <figure><img src="gambar/hitung.jpg" alt=""><figcaption>Dipesan<small>Hitung kebutuhan, kirim pesanan</small></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="judul"><h2>Fitur dan <em>keunggulan</em></h2><span>Dibangun dengan React, Vite, Tailwind CSS, dan three.js</span></div>
+    <div class="empat">
+      <div><h3>Kalkulator kebutuhan</h3><p>Masukkan jumlah dimsum, muncul jumlah pak, total harga, dan perkiraan untung bila dijual lagi.</p></div>
+      <div><h3>Pesan tanpa ketik ulang</h3><p>Ukuran, jumlah, nama, dan alamat langsung tersusun menjadi pesan WhatsApp.</p></div>
+      <div><h3>Pas di semua layar</h3><p>Tata letak menyesuaikan HP, tablet, dan laptop. Teks tampil lebih dulu, adegan 3D menyusul.</p></div>
+      <div><h3>Siap ditemukan di Google</h3><p>Halaman dirender saat build, dilengkapi judul, deskripsi, dan data terstruktur.</p></div>
+    </div>
+  </section>
+
+  <footer class="bawah">
+    <div class="qr">Kode QR menyusul setelah web online</div>
+    <div class="tim">
+      <div><strong>[Nama tim]</strong><p>[Nama anggota] · [Sekolah]</p></div>
+      <p class="kredit">Foto di dalam web: daun bawang (HungryHuy), cabai (qoo monster), wortel (Sunny Bunny), CC BY 2.0; tekstur kulit dari "Wonton wrapper" (Susan Slater), CC BY-SA 4.0. Semua dari Wikimedia Commons, dipotong dan diubah warnanya. Nama usaha dan harga masih data contoh.</p>
+    </div>
+  </footer>
+</main>
+</html>

@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+_cadangan-ui-lama
+_cadangan-ui-terang
+_cadangan-ui-v3
+_cadangan-ui-v4
+.claude
+*.zip

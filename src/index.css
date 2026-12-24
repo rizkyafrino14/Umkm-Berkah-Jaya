@@ -24,6 +24,105 @@ body { background: var(--color-kopi); color: var(--color-krem); }
   --warna-garis: rgb(18 15 13 / 0.16);
 }
 
+/* Tema terang 1: Krem Tepung & Kopi Panggang */
+html[data-tema='kopi'] {
+  --color-kopi: #FAF5EC;     /* latar utama krem tepung hangat */
+  --color-arang: #EFE4D2;    /* permukaan/kartu krem adonan */
+  --color-krem: #261A12;     /* teks utama cokelat kopi tua */
+  --color-aksen: #9A6324;    /* aksen karamel/kuningan gelap */
+  --color-perunggu: #C89B5E; /* aksen emas hangat */
+  --color-merah: #9E2F21;    /* tombol & badge merah bata */
+  --color-garis: rgb(38 26 18 / 0.15);
+}
+html[data-tema='kopi'] body {
+  background: #FAF5EC;
+  color: #261A12;
+}
+html[data-tema='kopi'] .latar {
+  background: radial-gradient(ellipse 72% 62% at 50% 42%, #FFFDF8 0%, #FAF5EC 72%);
+}
+html[data-tema='kopi'] .tema-terang {
+  background: #261A12;
+  color: #FAF5EC;
+  --color-kopi: #FAF5EC;
+  --color-krem: #261A12;
+  --color-aksen: #D9A566;
+  --warna-garis: rgb(250 245 236 / 0.18);
+}
+html[data-tema='kopi'] .bg-merah { color: #FAF5EC; }
+html[data-tema='kopi'] .bg-aksen { color: #FAF5EC; }
+html[data-tema='kopi'] .shadow-2xl { box-shadow: 0 14px 32px rgb(38 26 18 / 0.12); }
+html[data-tema='kopi'] .shadow-lg { box-shadow: 0 8px 18px rgb(38 26 18 / 0.08); }
+html[data-tema='kopi'] .shadow-md { box-shadow: 0 3px 10px rgb(38 26 18 / 0.06); }
+html[data-tema='kopi'] input,
+html[data-tema='kopi'] select { color-scheme: light; }
+
+/* Tema terang 2: Kertas Beras & Terracotta */
+html[data-tema='terracotta'] {
+  --color-kopi: #FCF9F5;     /* latar utama putih tulang hangat */
+  --color-arang: #F5EAE1;    /* permukaan/kartu tanah liat lembut */
+  --color-krem: #2D1E18;     /* teks utama cokelat bata tua */
+  --color-aksen: #C24D2C;    /* aksen terracotta jelas */
+  --color-perunggu: #D99B72; /* aksen pasir hangat */
+  --color-merah: #A6331F;    /* tombol & badge merah bata */
+  --color-garis: rgb(194 77 44 / 0.18);
+}
+html[data-tema='terracotta'] body {
+  background: #FCF9F5;
+  color: #2D1E18;
+}
+html[data-tema='terracotta'] .latar {
+  background: radial-gradient(ellipse 72% 62% at 50% 42%, #FFFDFB 0%, #F7ECE3 78%);
+}
+html[data-tema='terracotta'] .tema-terang {
+  background: #E8CFC0;
+  color: #2D1E18;
+  --color-kopi: #2D1E18;
+  --color-krem: #FCF9F5;
+  --color-aksen: #A6331F;
+  --warna-garis: rgb(45 30 24 / 0.18);
+}
+html[data-tema='terracotta'] .bg-merah { color: #FCF9F5; }
+html[data-tema='terracotta'] .bg-aksen { color: #FCF9F5; }
+html[data-tema='terracotta'] .shadow-2xl { box-shadow: 0 14px 32px rgb(45 30 24 / 0.1); }
+html[data-tema='terracotta'] .shadow-lg { box-shadow: 0 8px 18px rgb(45 30 24 / 0.08); }
+html[data-tema='terracotta'] .shadow-md { box-shadow: 0 3px 10px rgb(45 30 24 / 0.06); }
+html[data-tema='terracotta'] input,
+html[data-tema='terracotta'] select { color-scheme: light; }
+
+/* Tema terang 3: Gading & Hijau Daun Pisang */
+html[data-tema='daun'] {
+  --color-kopi: #F4F7F2;     /* latar utama gading kehijauan segar */
+  --color-arang: #E3ECE0;    /* permukaan/kartu sage lembut */
+  --color-krem: #1C3320;     /* teks utama hijau hutan gelap */
+  --color-aksen: #2F6B3B;    /* aksen hijau daun jelas */
+  --color-perunggu: #C59B57; /* aksen emas hangat */
+  --color-merah: #A63426;    /* tombol & badge merah bata */
+  --color-garis: rgb(47 107 59 / 0.18);
+}
+html[data-tema='daun'] body {
+  background: #F4F7F2;
+  color: #1C3320;
+}
+html[data-tema='daun'] .latar {
+  background: radial-gradient(ellipse 72% 62% at 50% 42%, #FAFDF8 0%, #E5EFE2 78%);
+}
+html[data-tema='daun'] .tema-terang {
+  background: #234229;
+  color: #F4F7F2;
+  --color-kopi: #F4F7F2;
+  --color-krem: #1C3320;
+  --color-aksen: #D8B46C;
+  --warna-garis: rgb(244 247 242 / 0.2);
+}
+html[data-tema='daun'] .bg-merah { color: #F4F7F2; }
+html[data-tema='daun'] .bg-aksen { color: #F4F7F2; }
+html[data-tema='daun'] .shadow-2xl { box-shadow: 0 14px 32px rgb(28 51 32 / 0.1); }
+html[data-tema='daun'] .shadow-lg { box-shadow: 0 8px 18px rgb(28 51 32 / 0.08); }
+html[data-tema='daun'] .shadow-md { box-shadow: 0 3px 10px rgb(28 51 32 / 0.06); }
+html[data-tema='daun'] input,
+html[data-tema='daun'] select { color-scheme: light; }
+
 h1, h2, h3 { font-family: var(--font-hias); letter-spacing: -0.005em; }
 
 /* Kata penekanan: miring, warna kuningan polos */

@@ -245,6 +245,7 @@ export function Penutup() {
               <ul className="mt-4 space-y-2.5">
                 <li><a href={waPesan} target="_blank" rel="noreferrer" className={linkFooter}>{formatWa(usaha.whatsapp)}</a></li>
                 <li><a href={usaha.peta} target="_blank" rel="noreferrer" className={linkFooter}>Lihat lokasi</a></li>
+                <li><a href="#/admin" className={linkFooter}>Admin</a></li>
                 {usaha.jam && <li className="text-sm text-krem/70">{usaha.jam}</li>}
               </ul>
               <address className="mt-4 text-xs leading-relaxed text-krem/55 not-italic">

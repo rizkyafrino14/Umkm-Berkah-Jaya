@@ -7,3 +7,12 @@ _cadangan-ui-v3
 _cadangan-ui-v4
 .claude
 *.zip
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/vendor
+backend/node_modules
+backend/storage/*.key

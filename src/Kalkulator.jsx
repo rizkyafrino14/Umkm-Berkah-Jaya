@@ -4,7 +4,7 @@ import { Judul, bungkus, linkWa, rupiah, tombol } from './ui.jsx'
 
 const CADANGAN = 0.05
 const PER_PORSI = 4
-const isian = 'mt-2 h-12 w-full min-w-0 border border-garis bg-transparent px-4 text-base text-krem'
+const isian = 'mt-2 w-full min-w-0 border border-garis bg-transparent px-4 text-base text-krem transition-[border-color,background-color] duration-200 ease-halus'
 
 export default function Kalkulator({ pilihan, setPilihan }) {
   const [jumlah, setJumlah] = useState(200)
@@ -56,7 +56,7 @@ export default function Kalkulator({ pilihan, setPilihan }) {
               <legend className="font-bold">Ukuran kulit</legend>
               <div className="mt-3 grid gap-2 sm:grid-cols-3">
                 {produk.map((x) => (
-                  <label key={x.id} className="cursor-pointer border border-garis p-3 text-sm font-semibold has-checked:border-aksen has-checked:bg-aksen/10 has-focus-visible:outline-2 has-focus-visible:outline-aksen">
+                  <label key={x.id} className="cursor-pointer border border-garis p-3 text-sm font-semibold transition-[border-color,background-color] duration-200 ease-halus has-checked:border-aksen has-checked:bg-aksen/10 has-focus-visible:outline-2 has-focus-visible:outline-aksen">
                     <input type="radio" name="ukuran" value={x.id} checked={pilihan === x.id} onChange={() => setPilihan(x.id)} className="sr-only" />
                     {x.nama}
                     <span className="block font-normal text-krem/60">isi {x.isi}</span>
@@ -72,7 +72,7 @@ export default function Kalkulator({ pilihan, setPilihan }) {
             <input type="range" min="0" max="1000" step="10" value={n} onChange={(e) => setJumlah(Number(e.target.value))} aria-label="Geser jumlah dimsum" className="mt-4 w-full accent-aksen" />
             <div className="mt-2 flex flex-wrap gap-2">
               {[50, 100, 200, 500].map((v) => (
-                <button key={v} type="button" onClick={() => setJumlah(v)} className="h-10 border border-garis px-5 text-sm font-bold hover:border-aksen">{v}</button>
+                <button key={v} type="button" onClick={() => setJumlah(v)} className="min-h-11 border border-garis px-5 text-sm font-bold transition-[border-color,background-color,transform] duration-200 ease-halus hover:border-aksen active:scale-[0.97]">{v}</button>
               ))}
             </div>
 
@@ -87,7 +87,7 @@ export default function Kalkulator({ pilihan, setPilihan }) {
                   autoComplete="name"
                   aria-invalid={dicoba && !namaBersih}
                   aria-describedby={dicoba && !namaBersih ? 'galat-nama' : undefined}
-                  className={`${isian} ${dicoba && !namaBersih ? 'border-aksen' : ''}`}
+                  className={`${isian} h-12 ${dicoba && !namaBersih ? 'border-aksen' : ''}`}
                 />
                 {dicoba && !namaBersih && <span id="galat-nama" className="mt-1 block text-xs font-normal text-aksen">Nama wajib diisi.</span>}
               </label>
@@ -101,7 +101,7 @@ export default function Kalkulator({ pilihan, setPilihan }) {
                   autoComplete="street-address"
                   aria-invalid={dicoba && !alamatBersih}
                   aria-describedby={dicoba && !alamatBersih ? 'galat-alamat' : undefined}
-                  className={`${isian} ${dicoba && !alamatBersih ? 'border-aksen' : ''}`}
+                  className={`${isian} h-12 ${dicoba && !alamatBersih ? 'border-aksen' : ''}`}
                 />
                 {dicoba && !alamatBersih && <span id="galat-alamat" className="mt-1 block text-xs font-normal text-aksen">Alamat kirim wajib diisi.</span>}
               </label>
@@ -141,8 +141,8 @@ export default function Kalkulator({ pilihan, setPilihan }) {
             <details className="mt-6 border-t border-garis pt-5">
               <summary className="cursor-pointer font-bold">Mau dijual lagi? Hitung untungnya</summary>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <label className="flex flex-col justify-between text-sm font-semibold">Harga jual per porsi ({PER_PORSI} pcs)<input type="number" min="0" step="500" value={jual} onChange={(e) => setJual(e.target.value)} className={isian} /></label>
-                <label className="flex flex-col justify-between text-sm font-semibold">Biaya isian per dimsum<input type="number" min="0" step="100" value={bahan} onChange={(e) => setBahan(e.target.value)} className={isian} /></label>
+                <label className="flex flex-col justify-between text-sm font-semibold">Harga jual per porsi ({PER_PORSI} pcs)<input type="number" min="0" step="500" value={jual} onChange={(e) => setJual(e.target.value)} className={`${isian} h-12`} /></label>
+                <label className="flex flex-col justify-between text-sm font-semibold">Biaya isian per dimsum<input type="number" min="0" step="100" value={bahan} onChange={(e) => setBahan(e.target.value)} className={`${isian} h-12`} /></label>
               </div>
               <dl className="mt-4 space-y-1">
                 {[['Modal', modal], [`Omzet (${porsi} porsi)`, omzet], ['Perkiraan untung', omzet - modal]].map(([k, v]) => (

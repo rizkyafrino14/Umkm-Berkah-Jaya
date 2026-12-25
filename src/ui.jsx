@@ -41,4 +41,4 @@ export function Judul({ children, teks }) {
 }
 
 export const bungkus = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
-export const tombol = 'inline-flex min-h-11 items-center justify-center px-6 text-sm font-semibold text-krem transition hover:brightness-110'
+export const tombol = 'inline-flex min-h-11 items-center justify-center px-6 text-sm font-semibold text-krem transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98]'

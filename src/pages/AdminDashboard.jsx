@@ -320,14 +320,14 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={loadAll}
-            className="rounded-full border border-garis bg-arang/80 px-4 py-2 text-xs font-medium text-krem/85 transition hover:border-aksen hover:text-aksen"
+            className="rounded-full border border-garis bg-arang/80 px-4 py-2 text-xs font-medium text-krem/85 transition-[color,border-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-[0.97]"
           >
             Muat Ulang
           </button>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-full border border-merah/50 bg-merah/10 px-4 py-2 text-xs font-medium text-krem transition hover:bg-merah hover:text-krem"
+            className="rounded-full border border-merah/50 bg-merah/10 px-4 py-2 text-xs font-medium text-krem transition-[color,border-color,background-color,transform] duration-200 ease-halus hover:bg-merah hover:text-krem active:scale-[0.97]"
           >
             Keluar
           </button>
@@ -359,7 +359,7 @@ export default function AdminDashboard() {
                   onClick={() => setTab(item.id)}
                   title={item.label}
                   aria-label={item.label}
-                  className={`inline-flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs font-medium transition lg:h-11 lg:w-11 lg:justify-center lg:rounded-full lg:p-0 ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs font-medium transition-[color,background-color,transform] duration-200 ease-halus active:scale-95 lg:h-11 lg:w-11 lg:justify-center lg:rounded-full lg:p-0 ${
                     aktif
                       ? 'bg-aksen text-kopi shadow-sm'
                       : 'text-krem/70 hover:bg-kopi/60 hover:text-krem'
@@ -394,7 +394,7 @@ export default function AdminDashboard() {
                       type="button"
                       onClick={() => setTab('orders')}
                       aria-label="Lihat semua pesanan"
-                      className="grid h-8 w-8 place-items-center rounded-full border border-garis text-xs text-krem/75 transition hover:border-aksen hover:text-aksen"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-garis text-xs text-krem/75 transition-[color,border-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-90"
                     >
                       ↗
                     </button>
@@ -455,7 +455,7 @@ export default function AdminDashboard() {
                           </span>
                           <div
                             style={{ height: `${pct}%` }}
-                            className={`w-full rounded-t-2xl transition-all group-hover:brightness-110 ${
+                            className={`w-full rounded-t-2xl transition-[height,filter] duration-300 ease-halus group-hover:brightness-110 ${
                               highlight ? 'bg-aksen' : 'bg-aksen/35'
                             }`}
                           />
@@ -481,7 +481,7 @@ export default function AdminDashboard() {
                       type="button"
                       onClick={() => setTab('products')}
                       aria-label="Kelola produk"
-                      className="grid h-8 w-8 place-items-center rounded-full border border-garis text-xs text-krem/75 transition hover:border-aksen hover:text-aksen"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-garis text-xs text-krem/75 transition-[color,border-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-90"
                     >
                       ↗
                     </button>
@@ -498,7 +498,7 @@ export default function AdminDashboard() {
                       </div>
                       <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-kopi/80">
                         <div
-                          className="h-full rounded-full bg-aksen transition-all"
+                          className="h-full rounded-full bg-aksen transition-[width] duration-500 ease-halus"
                           style={{
                             width: `${products.length ? Math.round((stats.tersedia / products.length) * 100) : 0}%`,
                           }}
@@ -523,14 +523,14 @@ export default function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => setTab('products')}
-                      className="rounded-full bg-aksen px-4 py-2.5 text-xs font-semibold text-kopi transition hover:brightness-110"
+                      className="rounded-full bg-aksen px-4 py-2.5 text-xs font-semibold text-kopi transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98]"
                     >
                       Kelola Produk
                     </button>
                     <button
                       type="button"
                       onClick={() => setTab('resellers')}
-                      className="rounded-full border border-garis bg-kopi/50 px-4 py-2.5 text-xs font-medium text-krem transition hover:border-aksen hover:text-aksen"
+                      className="rounded-full border border-garis bg-kopi/50 px-4 py-2.5 text-xs font-medium text-krem transition-[color,border-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-[0.98]"
                     >
                       Cek Reseller
                     </button>
@@ -539,8 +539,8 @@ export default function AdminDashboard() {
               </div>
 
               {/* Baris bawah: Tabel Pesanan Terbaru + Reseller Terbaru */}
-              <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
-                <div className="bj-card rounded-3xl p-5 sm:p-6">
+              <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+                <div className="bj-card min-w-0 rounded-3xl p-5 sm:p-6">
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <div>
                       <h2 className="font-hias text-2xl font-medium">Pesanan Terbaru</h2>
@@ -549,7 +549,7 @@ export default function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => setTab('orders')}
-                      className="rounded-full border border-garis px-3.5 py-1.5 text-xs font-medium text-krem/80 transition hover:border-aksen hover:text-aksen"
+                      className="rounded-full border border-garis px-3.5 py-1.5 text-xs font-medium text-krem/80 transition-[color,border-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-[0.97]"
                     >
                       Lihat semua →
                     </button>
@@ -596,7 +596,7 @@ export default function AdminDashboard() {
                   )}
                 </div>
 
-                <div className="bj-card rounded-3xl p-5 sm:p-6">
+                <div className="bj-card min-w-0 rounded-3xl p-5 sm:p-6">
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <div>
                       <h2 className="font-hias text-2xl font-medium">Calon Mitra</h2>
@@ -605,7 +605,7 @@ export default function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => setTab('resellers')}
-                      className="rounded-full border border-garis px-3.5 py-1.5 text-xs font-medium text-krem/80 transition hover:border-aksen hover:text-aksen"
+                      className="rounded-full border border-garis px-3.5 py-1.5 text-xs font-medium text-krem/80 transition-[color,border-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-[0.97]"
                     >
                       Semua →
                     </button>
@@ -712,7 +712,7 @@ export default function AdminDashboard() {
               </div>
             </div>
           ) : tab === 'products' ? (
-            <div className="grid gap-6 lg:grid-cols-[360px_1fr] lg:items-start">
+            <div className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
               <form onSubmit={handleSaveProduct} className="bj-card space-y-4 rounded-3xl p-5 sm:p-6 lg:sticky lg:top-24">
                 <div className="border-b border-garis pb-3">
                   <p className="text-[11px] font-semibold tracking-[0.14em] text-aksen uppercase">
@@ -788,7 +788,7 @@ export default function AdminDashboard() {
                   <button
                     type="submit"
                     disabled={savingProduct}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-merah px-5 text-sm font-medium text-krem transition hover:brightness-110 disabled:opacity-60"
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-merah px-5 text-sm font-medium text-krem transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
                   >
                     {savingProduct && <Spinner />}
                     {editingId ? 'Simpan Perubahan' : 'Tambah Produk'}
@@ -808,7 +808,7 @@ export default function AdminDashboard() {
                 </div>
               </form>
 
-              <div className="bj-card overflow-x-auto rounded-3xl p-2 sm:p-4">
+              <div className="bj-card min-w-0 overflow-x-auto rounded-3xl p-2 sm:p-4">
                 <table className="w-full min-w-[600px] text-left text-sm">
                   <thead className="border-b border-garis text-[11px] font-semibold tracking-[0.12em] text-aksen uppercase">
                     <tr>
@@ -832,7 +832,7 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => handleToggleStock(p.id)}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-[color,background-color,transform] duration-200 ease-halus active:scale-95 ${
                               p.is_available
                                 ? 'bg-aksen/20 text-aksen hover:bg-aksen/30'
                                 : 'bg-merah/20 text-merah hover:bg-merah/30'

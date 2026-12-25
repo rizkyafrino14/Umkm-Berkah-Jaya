@@ -1,10 +1,10 @@
 /* Animasi halus khusus halaman integrasi backend (Order, Cek Pesanan, Reseller, Admin) */
 @media (prefers-reduced-motion: no-preference) {
   .bj-fade-in {
-    animation: bjFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: bjFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .bj-alert-in {
-    animation: bjAlertIn 0.35s ease both;
+    animation: bjAlertIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .bj-spin {
     animation: bjSpin 0.8s linear infinite;
@@ -33,7 +33,7 @@
   padding: 0.72rem 0.95rem;
   font-size: 0.92rem;
   color: #f3ece0;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bj-input::placeholder {

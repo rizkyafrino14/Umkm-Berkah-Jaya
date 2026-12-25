@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export const daftarTema = [
   { id: 'gelap', nama: 'Kopi Espresso', ket: 'Gelap hangat', bg: '#120f0d', aksen: '#d9a566', teks: '#f3ece0' },
@@ -40,22 +41,53 @@ export function useTema() {
 
 export function PemilihTema({ tema, setTema }) {
   const [terbuka, setTerbuka] = useState(false)
+  const [posisi, setPosisi] = useState(null)
+  const [siap, setSiap] = useState(false)
   const ref = useRef(null)
+  const menuRef = useRef(null)
   const aktif = daftarTema.find((t) => t.id === tema) || daftarTema[0]
+
+  useEffect(() => {
+    setSiap(true)
+  }, [])
+
+  const hitungPosisi = () => {
+    const el = ref.current
+    if (!el) return null
+    const r = el.getBoundingClientRect()
+    const lebar = Math.min(240, window.innerWidth - 16)
+    const kiri = Math.min(Math.max(8, r.right - lebar), window.innerWidth - lebar - 8)
+    return { top: Math.round(r.bottom + 8), left: Math.round(kiri), width: Math.round(lebar) }
+  }
+
+  const toggle = () => {
+    if (terbuka) {
+      setTerbuka(false)
+      return
+    }
+    setPosisi(hitungPosisi())
+    setTerbuka(true)
+  }
 
   useEffect(() => {
     if (!terbuka) return
     const klikLuar = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) setTerbuka(false)
+      if (ref.current?.contains(e.target) || menuRef.current?.contains(e.target)) return
+      setTerbuka(false)
     }
     const tekanEsc = (e) => {
       if (e.key === 'Escape') setTerbuka(false)
     }
+    const tutup = () => setTerbuka(false)
     document.addEventListener('pointerdown', klikLuar)
     document.addEventListener('keydown', tekanEsc)
+    window.addEventListener('resize', tutup)
+    window.addEventListener('scroll', tutup, { passive: true })
     return () => {
       document.removeEventListener('pointerdown', klikLuar)
       document.removeEventListener('keydown', tekanEsc)
+      window.removeEventListener('resize', tutup)
+      window.removeEventListener('scroll', tutup)
     }
   }, [terbuka])
 
@@ -63,12 +95,12 @@ export function PemilihTema({ tema, setTema }) {
     <div ref={ref} className="relative">
       <button
         type="button"
-        onClick={() => setTerbuka((v) => !v)}
+        onClick={toggle}
         aria-expanded={terbuka}
         aria-haspopup="menu"
         aria-label={`Ganti tema (saat ini: ${aktif.nama})`}
         title={`Tema: ${aktif.nama}`}
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-garis px-3 text-xs font-medium text-krem/90 transition-colors hover:border-aksen/60 hover:bg-arang hover:text-krem"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-garis px-3 text-xs font-medium text-krem/90 transition-[color,background-color,border-color,transform] duration-200 ease-halus hover:border-aksen/60 hover:bg-arang hover:text-krem active:scale-95"
       >
         <span
           aria-hidden="true"
@@ -78,51 +110,58 @@ export function PemilihTema({ tema, setTema }) {
         <span className="hidden sm:inline">Tema</span>
       </button>
 
-      {terbuka && (
-        <div
-          role="menu"
-          aria-label="Pilih tema warna"
-          className="absolute right-0 mt-2 w-60 rounded-2xl border border-garis bg-arang p-1.5 shadow-2xl"
-        >
-          {daftarTema.map((item) => {
-            const terpilih = item.id === tema
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="menuitemradio"
-                aria-checked={terpilih}
-                onClick={() => {
-                  setTema(item.id)
-                  setTerbuka(false)
-                }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                  terpilih ? 'bg-krem/10 text-krem' : 'text-krem/80 hover:bg-krem/5 hover:text-krem'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-6 w-6 shrink-0 rounded-full border border-garis shadow-inner"
-                  style={{ background: `linear-gradient(135deg, ${item.bg} 52%, ${item.aksen} 52%)` }}
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-semibold text-krem">{item.nama}</span>
-                  <span className="block truncate text-[11px] text-krem/60">{item.ket}</span>
-                </span>
-                {terpilih && (
-                  <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-aksen" fill="currentColor" aria-hidden="true">
-                    <path
-                      fillRule="evenodd"
-                      d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.3a1 1 0 0 1-1.42-.004L3.29 9.21a1 1 0 1 1 1.42-1.408l4.044 4.076 6.536-6.582a1 1 0 0 1 1.414-.006Z"
-                      clipRule="evenodd"
+      {siap && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              ref={menuRef}
+              role="menu"
+              aria-label="Pilih tema warna"
+              data-buka={terbuka ? 'true' : 'false'}
+              inert={terbuka ? undefined : true}
+              style={posisi ? { top: posisi.top, left: posisi.left, width: posisi.width } : undefined}
+              className="pop-layar fixed z-[60] rounded-2xl border border-garis bg-arang p-1.5 shadow-2xl"
+            >
+              {daftarTema.map((item) => {
+                const terpilih = item.id === tema
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={terpilih}
+                    onClick={() => {
+                      setTema(item.id)
+                      setTerbuka(false)
+                    }}
+                    className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200 ease-halus ${
+                      terpilih ? 'bg-krem/10 text-krem' : 'text-krem/80 hover:bg-krem/5 hover:text-krem'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-6 w-6 shrink-0 rounded-full border border-garis shadow-inner"
+                      style={{ background: `linear-gradient(135deg, ${item.bg} 52%, ${item.aksen} 52%)` }}
                     />
-                  </svg>
-                )}
-              </button>
-            )
-          })}
-        </div>
-      )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-xs font-semibold text-krem">{item.nama}</span>
+                      <span className="block truncate text-[11px] text-krem/60">{item.ket}</span>
+                    </span>
+                    {terpilih && (
+                      <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-aksen" fill="currentColor" aria-hidden="true">
+                        <path
+                          fillRule="evenodd"
+                          d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.3a1 1 0 0 1-1.42-.004L3.29 9.21a1 1 0 1 1 1.42-1.408l4.044 4.076 6.536-6.582a1 1 0 0 1 1.414-.006Z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                )
+              })}
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   )
 }

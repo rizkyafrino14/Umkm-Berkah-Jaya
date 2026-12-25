@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usaha } from '../data.js'
 import { PemilihTema, useTema } from '../lib/tema.jsx'
 import { useScrollShrink } from '../lib/useScrollShrink.js'
+import { useMedia } from '../lib/useMedia.js'
 import './pages.css'
 
 const navItems = [
@@ -23,14 +24,32 @@ export function Spinner() {
 export default function PageShell({ active = '', eyebrow, title, accent, subtitle, children, wide = false }) {
   const [buka, setBuka] = useState(false)
   const [tema, setTema] = useTema()
-  const shrunk = useScrollShrink()
+  const desktop = useMedia('(min-width: 768px)')
+  const shrunk = useScrollShrink({ active: desktop })
+  const ringkas = shrunk && !buka
+
+  // Tutup drawer saat layar melebar atau saat tombol Escape ditekan.
+  useEffect(() => {
+    if (desktop) setBuka(false)
+  }, [desktop])
+
+  useEffect(() => {
+    if (!buka) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setBuka(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [buka])
 
   return (
     <div className="min-h-screen bg-kopi text-krem">
       <header className="pointer-events-none fixed inset-x-0 top-3 z-40 px-4 md:top-4 md:px-6">
         <div
-          className={`pointer-events-auto mx-auto flex h-14 items-center justify-between rounded-full border border-garis bg-arang/90 shadow-lg backdrop-blur-md transition-all duration-300 ${
-            shrunk && !buka ? 'w-fit gap-3 px-4' : 'w-full max-w-6xl px-4 md:px-5'
+          className={`pointer-events-auto mx-auto flex h-14 w-full items-center overflow-hidden rounded-full border border-garis bg-arang/90 shadow-lg backdrop-blur-md transition-[max-width,padding,gap,box-shadow] duration-300 ease-halus ${
+            ringkas
+              ? 'max-w-[13.5rem] justify-center gap-0 px-4'
+              : 'max-w-6xl justify-between gap-2 px-4 md:px-5'
           }`}
         >
           <a href="#/" className="inline-flex shrink-0 items-center gap-2.5 font-hias text-xl font-semibold whitespace-nowrap md:text-2xl">
@@ -38,75 +57,102 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
             <span>{usaha.nama}</span>
           </a>
 
-          {(!shrunk || buka) && (
-            <>
-              <nav
-                aria-label="Menu halaman"
-                className="hidden items-center gap-1 rounded-full border border-garis bg-kopi/65 p-1 text-xs whitespace-nowrap md:flex"
-              >
-                {navItems.map(([label, href]) => (
-                  <a
-                    key={href}
-                    href={href}
-                    className={`rounded-full px-4 py-1.5 font-medium transition-colors ${
-                      active === label
-                        ? 'bg-aksen text-kopi shadow-sm'
-                        : 'text-krem/75 hover:bg-krem/5 hover:text-krem'
-                    }`}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </nav>
-
-              <div className="flex shrink-0 items-center gap-2">
-                <PemilihTema tema={tema} setTema={setTema} />
-                <button
-                  type="button"
-                  onClick={() => setBuka(!buka)}
-                  aria-expanded={buka}
-                  aria-controls="menu-halaman-hp"
-                  aria-label={buka ? 'Tutup menu' : 'Buka menu'}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-garis text-krem transition-colors hover:border-aksen/60 hover:bg-kopi/60 md:hidden"
+          <div
+            aria-hidden={ringkas || undefined}
+            inert={ringkas ? true : undefined}
+            className={`flex min-w-0 items-center gap-2 transition-[max-width,opacity,transform] duration-300 ease-halus ${
+              ringkas
+                ? 'pointer-events-none max-w-0 -translate-x-1 opacity-0'
+                : 'max-w-[40rem] translate-x-0 opacity-100'
+            }`}
+          >
+            <nav
+              aria-label="Menu halaman"
+              className="hidden items-center gap-1 rounded-full border border-garis bg-kopi/65 p-1 text-xs whitespace-nowrap md:flex"
+            >
+              {navItems.map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className={`rounded-full px-4 py-1.5 font-medium transition-colors duration-200 ease-halus ${
+                    active === label
+                      ? 'bg-aksen text-kopi shadow-sm'
+                      : 'text-krem/75 hover:bg-krem/5 hover:text-krem'
+                  }`}
                 >
-                  {buka ? (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                      <path d="M6 6l12 12M18 6L6 18" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                      <path d="M4 7h16M4 12h16M4 17h16" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-            </>
-          )}
+                  {label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <PemilihTema tema={tema} setTema={setTema} />
+              <button
+                type="button"
+                onClick={() => setBuka(!buka)}
+                aria-expanded={buka}
+                aria-controls="menu-halaman-hp"
+                aria-label={buka ? 'Tutup menu' : 'Buka menu'}
+                className="grid h-11 w-11 place-items-center rounded-full border border-garis text-krem transition-[color,background-color,border-color,transform] duration-200 ease-halus hover:border-aksen/60 hover:bg-kopi/60 active:scale-95 md:hidden"
+              >
+                <span className="relative grid h-5 w-5 place-items-center" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className={`absolute h-5 w-5 transition-[opacity,transform] duration-300 ease-halus ${
+                      buka ? 'rotate-90 scale-75 opacity-0' : 'rotate-0 scale-100 opacity-100'
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  >
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className={`absolute h-5 w-5 transition-[opacity,transform] duration-300 ease-halus ${
+                      buka ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-75 opacity-0'
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {buka && (
-          <nav
-            id="menu-halaman-hp"
-            aria-label="Menu ponsel"
-            className="pointer-events-auto mx-auto mt-2 flex max-w-6xl flex-col rounded-3xl border border-garis bg-arang/95 p-3 shadow-2xl backdrop-blur-md md:hidden"
-          >
+        <nav
+          id="menu-halaman-hp"
+          aria-label="Menu ponsel"
+          data-buka={buka ? 'true' : 'false'}
+          inert={buka ? undefined : true}
+          className="menu-layar mx-auto mt-2 flex max-h-[calc(100svh-5rem)] max-w-6xl flex-col overflow-y-auto rounded-3xl border border-garis bg-arang/95 p-3 shadow-2xl backdrop-blur-md md:hidden"
+        >
+          <div className="flex flex-col gap-0.5">
             {navItems.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
                 onClick={() => setBuka(false)}
-                className={`rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
-                  active === label ? 'bg-aksen text-kopi' : 'text-krem/85 hover:bg-kopi/60 hover:text-aksen'
+                className={`flex min-h-12 items-center rounded-2xl px-4 text-sm font-medium transition-colors duration-200 ease-halus ${
+                  active === label
+                    ? 'bg-aksen text-kopi'
+                    : 'text-krem/85 hover:bg-kopi/60 hover:text-aksen active:bg-kopi/70'
                 }`}
               >
                 {label}
               </a>
             ))}
-          </nav>
-        )}
+          </div>
+        </nav>
       </header>
 
-      <main className="bj-hero-band px-5 pt-28 pb-16 md:px-[6vw]">
+      <main className="bj-hero-band px-5 pt-28 pb-16 sm:px-8">
         <div className={`bj-fade-in mx-auto ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
           {(eyebrow || title) && (
             <div className="mb-10 border-l-2 border-aksen pl-5">
@@ -127,7 +173,7 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
         </div>
       </main>
 
-      <section className="bj-krem-strip px-5 py-8 md:px-[6vw]">
+      <section className="bj-krem-strip px-5 py-8 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm">
           <div>
             <p className="font-hias text-xl font-semibold text-kopi">Butuh bantuan cepat?</p>
@@ -137,22 +183,22 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
             href={`https://wa.me/${usaha.whatsapp}?text=${encodeURIComponent(`Halo ${usaha.nama}, saya butuh bantuan terkait pesanan.`)}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-merah px-6 text-sm font-medium text-krem transition hover:scale-[1.02] hover:brightness-110"
+            className="inline-flex min-h-11 items-center rounded-full bg-merah px-6 text-sm font-medium text-krem transition-[transform,filter] duration-200 ease-halus hover:scale-[1.02] hover:brightness-110 active:scale-[0.98]"
           >
             Chat WhatsApp
           </a>
         </div>
       </section>
 
-      <footer className="border-t border-garis bg-kopi px-5 py-8 text-sm text-krem/55 md:px-[6vw]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+      <footer className="border-t border-garis bg-kopi px-5 py-8 text-sm text-krem/55 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p>© 2026 {usaha.nama} — {usaha.kota}.</p>
-          <div className="flex items-center gap-6">
-            <a href="#/" className="transition-colors hover:text-aksen">Beranda</a>
-            <a href="#/pesan" className="transition-colors hover:text-aksen">Pesan</a>
-            <a href="#/cek-pesanan" className="transition-colors hover:text-aksen">Cek Pesanan</a>
-            <a href="#/reseller" className="transition-colors hover:text-aksen">Reseller</a>
-            <a href="#/admin" className="transition-colors hover:text-aksen">Admin</a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href="#/" className="transition-colors duration-200 ease-halus hover:text-aksen">Beranda</a>
+            <a href="#/pesan" className="transition-colors duration-200 ease-halus hover:text-aksen">Pesan</a>
+            <a href="#/cek-pesanan" className="transition-colors duration-200 ease-halus hover:text-aksen">Cek Pesanan</a>
+            <a href="#/reseller" className="transition-colors duration-200 ease-halus hover:text-aksen">Reseller</a>
+            <a href="#/admin" className="transition-colors duration-200 ease-halus hover:text-aksen">Admin</a>
           </div>
         </div>
       </footer>

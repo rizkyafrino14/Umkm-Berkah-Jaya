@@ -74,7 +74,7 @@ export default function TrackOrderPage() {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-merah px-7 text-sm font-medium text-krem transition hover:scale-[1.02] hover:brightness-110 disabled:opacity-60"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-merah px-7 text-sm font-medium text-krem transition-[transform,filter] duration-200 ease-halus hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
         >
           {loading && <Spinner />}
           {loading ? 'Mencari...' : 'Lacak Pesanan'}

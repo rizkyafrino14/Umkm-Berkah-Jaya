@@ -58,13 +58,13 @@ export default function ResellerPage() {
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="inline-flex min-h-11 items-center rounded-full bg-merah px-6 text-sm font-medium text-krem transition hover:brightness-110"
+              className="inline-flex min-h-11 items-center rounded-full bg-merah px-6 text-sm font-medium text-krem transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98]"
             >
               Kirim inquiry lain
             </button>
             <a
               href="#/"
-              className="inline-flex min-h-11 items-center rounded-full border border-krem/25 px-6 text-sm text-krem transition hover:border-aksen hover:text-aksen"
+              className="inline-flex min-h-11 items-center rounded-full border border-krem/25 px-6 text-sm text-krem transition-[color,border-color,background-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-[0.98]"
             >
               Kembali ke beranda
             </a>
@@ -187,7 +187,7 @@ export default function ResellerPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-merah px-7 text-sm font-medium text-krem transition hover:scale-[1.02] hover:brightness-110 disabled:opacity-60"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-merah px-7 text-sm font-medium text-krem transition-[transform,filter] duration-200 ease-halus hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
             >
               {submitting && <Spinner />}
               {submitting ? 'Mengirim...' : 'Kirim Permintaan Kemitraan'}

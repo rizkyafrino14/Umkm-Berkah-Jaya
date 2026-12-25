@@ -152,7 +152,7 @@ export default function OrderPage() {
       subtitle="Pilih varian dari menu di kiri, lengkapi data, dan simpan untuk mendapatkan struk verifikasi pesanan lengkap dengan tanggal & kode unik."
     >
       {result ? (
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-[380px_1fr] md:items-start">
+        <div className="bj-fade-in mx-auto grid max-w-4xl gap-6 md:grid-cols-[380px_1fr] md:items-start">
           {/* Struk yang siap dicetak */}
           <div className="struk-cetak rounded-3xl border border-dashed border-garis bg-arang p-6 text-krem shadow-xl">
             <div className="border-b border-dashed border-garis pb-4 text-center">
@@ -222,14 +222,14 @@ export default function OrderPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-aksen px-6 text-sm font-semibold text-kopi shadow-sm transition hover:brightness-110"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-aksen px-6 text-sm font-semibold text-kopi shadow-sm transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98]"
               >
                 Cetak Struk
               </button>
               <button
                 type="button"
                 onClick={() => handleCopyCode(result.data.order_code)}
-                className="inline-flex min-h-11 items-center rounded-full border border-garis bg-kopi/40 px-5 text-sm font-medium text-krem transition hover:border-aksen hover:text-aksen"
+                className="inline-flex min-h-11 items-center rounded-full border border-garis bg-kopi/40 px-5 text-sm font-medium text-krem transition-[color,border-color,background-color,transform] duration-200 ease-halus hover:border-aksen hover:text-aksen active:scale-[0.98]"
               >
                 {copied ? 'Kode Disalin ✓' : 'Salin Kode'}
               </button>
@@ -240,13 +240,13 @@ export default function OrderPage() {
                 href={result.whatsapp_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-merah px-6 text-sm font-medium text-krem shadow-lg transition hover:brightness-110"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-merah px-6 text-sm font-medium text-krem shadow-lg transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98]"
               >
                 Kirim ke WhatsApp →
               </a>
               <a
                 href={`#/cek-pesanan?kode=${encodeURIComponent(result.data.order_code)}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-aksen/45 px-5 text-sm font-medium text-aksen transition hover:bg-aksen/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-aksen/45 px-5 text-sm font-medium text-aksen transition-[color,border-color,background-color,transform] duration-200 ease-halus hover:bg-aksen/10 active:scale-[0.98]"
               >
                 Lacak
               </a>
@@ -281,7 +281,7 @@ export default function OrderPage() {
                       key={k}
                       type="button"
                       onClick={() => setKategori(k)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                      className={`min-h-10 rounded-full px-4 py-2 text-xs font-medium transition-[color,background-color,border-color,transform] duration-200 ease-halus active:scale-[0.97] ${
                         aktif
                           ? 'bg-aksen text-kopi shadow-sm'
                           : 'border border-garis bg-arang/70 text-krem/75 hover:border-aksen/50 hover:text-krem'
@@ -316,7 +316,7 @@ export default function OrderPage() {
                     <div
                       key={p.id}
                       onClick={() => p.is_available && setForm((prev) => ({ ...prev, product_id: String(p.id) }))}
-                      className={`group flex flex-col justify-between rounded-3xl border p-4 transition-all ${
+                      className={`group flex flex-col justify-between rounded-3xl border p-4 transition-[border-color,background-color,box-shadow,transform] duration-200 ease-halus ${
                         p.is_available ? 'cursor-pointer' : 'cursor-not-allowed opacity-55'
                       } ${
                         selected
@@ -363,7 +363,7 @@ export default function OrderPage() {
                             }
                           }}
                           aria-label={`Pilih ${p.nama}`}
-                          className={`grid h-8 w-8 place-items-center rounded-full text-sm font-bold transition ${
+                          className={`grid h-10 w-10 place-items-center rounded-full text-sm font-bold transition-[transform,color,background-color,border-color] duration-200 ease-halus active:scale-90 sm:h-9 sm:w-9 ${
                             selected
                               ? 'bg-aksen text-kopi'
                               : 'border border-garis bg-kopi/60 text-krem hover:border-aksen hover:text-aksen'
@@ -456,7 +456,7 @@ export default function OrderPage() {
                       <button
                         type="button"
                         onClick={() => setQty(qty - 1)}
-                        className="grid h-7 w-7 place-items-center rounded-full text-sm hover:bg-arang"
+                        className="grid h-9 w-9 place-items-center rounded-full text-sm transition-colors duration-200 ease-halus hover:bg-arang active:scale-90"
                         aria-label="Kurangi"
                       >
                         −
@@ -473,7 +473,7 @@ export default function OrderPage() {
                       <button
                         type="button"
                         onClick={() => setQty(qty + 1)}
-                        className="grid h-7 w-7 place-items-center rounded-full text-sm hover:bg-arang"
+                        className="grid h-9 w-9 place-items-center rounded-full text-sm transition-colors duration-200 ease-halus hover:bg-arang active:scale-90"
                         aria-label="Tambah"
                       >
                         +
@@ -494,7 +494,7 @@ export default function OrderPage() {
             <button
               type="submit"
               disabled={submitting || loadingProducts || !form.product_id}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-merah px-7 text-sm font-medium text-krem shadow-lg transition hover:scale-[1.01] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-merah px-7 text-sm font-medium text-krem shadow-lg transition-[transform,filter] duration-200 ease-halus hover:scale-[1.01] hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting && <Spinner />}
               {submitting ? 'Menyimpan pesanan...' : 'Simpan & Dapatkan Struk →'}

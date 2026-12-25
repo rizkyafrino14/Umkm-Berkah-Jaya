@@ -79,7 +79,7 @@ export default function AdminLoginPage({ onLogin }) {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-merah px-6 text-sm font-medium text-krem shadow-lg transition hover:scale-[1.01] hover:brightness-110 disabled:opacity-60"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-merah px-6 text-sm font-medium text-krem shadow-lg transition-[transform,filter] duration-200 ease-halus hover:scale-[1.01] hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
           >
             {loading && <Spinner />}
             {loading ? 'Memproses...' : 'Masuk Dashboard →'}

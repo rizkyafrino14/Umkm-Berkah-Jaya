@@ -1,35 +1,46 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Mengembalikan true saat pengguna sedang menggulir halaman (scrollY > threshold).
- * Kembali false setelah pengguna berhenti menggulir selama `delay` ms atau kembali ke atas.
+ * Mengembalikan true saat pengguna menggulir ke bawah melewati `threshold`,
+ * dan false lagi saat menggulir ke atas atau kembali ke dekat atas halaman.
+ * Pembaruan dijadwalkan lewat requestAnimationFrame supaya tidak memicu
+ * render berulang di setiap event scroll.
  */
-export function useScrollShrink({ threshold = 40, delay = 450 } = {}) {
+export function useScrollShrink({ threshold = 72, active = true } = {}) {
   const [shrunk, setShrunk] = useState(false)
 
   useEffect(() => {
+    if (!active) {
+      setShrunk(false)
+      return
+    }
     if (typeof window === 'undefined') return
-    let timer = null
+    let terakhir = Math.max(0, window.scrollY)
+    let frame = 0
+
+    const periksa = () => {
+      frame = 0
+      const y = Math.max(0, window.scrollY)
+      if (y <= threshold) {
+        setShrunk(false)
+      } else {
+        const delta = y - terakhir
+        if (delta > 4) setShrunk(true)
+        else if (delta < -4) setShrunk(false)
+      }
+      terakhir = y
+    }
 
     const onScroll = () => {
-      if (window.scrollY <= threshold) {
-        if (timer) clearTimeout(timer)
-        setShrunk(false)
-        return
-      }
-      setShrunk(true)
-      if (timer) clearTimeout(timer)
-      timer = setTimeout(() => {
-        setShrunk(false)
-      }, delay)
+      if (!frame) frame = requestAnimationFrame(periksa)
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
-      if (timer) clearTimeout(timer)
+      if (frame) cancelAnimationFrame(frame)
     }
-  }, [threshold, delay])
+  }, [threshold, active])
 
   return shrunk
 }

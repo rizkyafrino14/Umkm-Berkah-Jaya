@@ -14,7 +14,7 @@ export function Produk({ pilih }) {
             <article key={x.id} style={{ '--tunda': `${i * 260}ms` }} className="group flex flex-col">
               <div data-muncul="tirai">
                 <div className="aspect-square overflow-hidden shadow-xl shadow-kopi/10">
-                  <Foto nama={x.foto} alt={x.nama} sizes="(min-width: 48rem) 22rem, 100vw" className={x.id === 'kotak' ? 'transition-[scale] duration-[1200ms] group-hover:scale-[1.04]' : 'geser-foto transition-[scale] duration-[1200ms] group-hover:scale-[1.22]'} />
+                  <Foto nama={x.foto} alt={x.nama} sizes="(min-width: 48rem) 22rem, 100vw" className={x.id === 'kotak' ? 'transition-[scale] duration-300 ease-halus group-hover:scale-[1.04]' : 'geser-foto transition-[scale] duration-300 ease-halus group-hover:scale-[1.22]'} />
                 </div>
               </div>
               <div data-muncul="naik" className="flex grow flex-col">
@@ -149,7 +149,7 @@ export function Info() {
               <details key={tanya} data-muncul="naik" style={{ '--tunda': `${i * 130}ms` }} className="group border-t border-garis py-5">
                 <summary className="flex cursor-pointer items-center justify-between gap-4 text-lg">
                   {tanya}
-                  <span aria-hidden="true" className="text-2xl text-aksen transition group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-2xl text-aksen transition-transform duration-300 ease-halus group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-krem/60">{jawab}</p>
               </details>
@@ -202,7 +202,7 @@ const kolomFooter = [
 ]
 
 export function Penutup() {
-  const linkFooter = 'text-sm text-krem/70 transition-colors hover:text-aksen'
+  const linkFooter = 'inline-flex min-h-9 items-center text-sm text-krem/70 transition-colors duration-200 ease-halus hover:text-aksen'
   const waPesan = linkWa(`Halo ${usaha.nama}, saya mau pesan kulit dimsum.`)
   return (
     <footer id="kontak" className="relative overflow-hidden border-t border-garis bg-kopi bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgb(217_165_102_/_0.09),transparent_70%)] pt-20 sm:pt-24">
@@ -233,7 +233,7 @@ export function Penutup() {
             {kolomFooter.map(([judul, daftar]) => (
               <div key={judul}>
                 <h3 className="font-sans text-xs font-semibold tracking-wider text-aksen uppercase">{judul}</h3>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-2 space-y-1">
                   {daftar.map(([label, href]) => (
                     <li key={label}><a href={href} className={linkFooter}>{label}</a></li>
                   ))}
@@ -242,11 +242,11 @@ export function Penutup() {
             ))}
             <div className="col-span-2 sm:col-span-1">
               <h3 className="font-sans text-xs font-semibold tracking-wider text-aksen uppercase">Kontak</h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-2 space-y-1">
                 <li><a href={waPesan} target="_blank" rel="noreferrer" className={linkFooter}>{formatWa(usaha.whatsapp)}</a></li>
                 <li><a href={usaha.peta} target="_blank" rel="noreferrer" className={linkFooter}>Lihat lokasi</a></li>
                 <li><a href="#/admin" className={linkFooter}>Admin</a></li>
-                {usaha.jam && <li className="text-sm text-krem/70">{usaha.jam}</li>}
+                {usaha.jam && <li className="inline-flex min-h-9 items-center text-sm text-krem/70">{usaha.jam}</li>}
               </ul>
               <address className="mt-4 text-xs leading-relaxed text-krem/55 not-italic">
                 {usaha.alamat}{usaha.kota && `, ${usaha.kota}`}

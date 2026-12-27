@@ -41,13 +41,15 @@ composer install
 
 Salin `backend/.env.example` menjadi `backend/.env`, lalu isi koneksi database lokal. Buat database kosong dengan nama yang sama seperti `DB_DATABASE`, kemudian jalankan:
 
+Isi juga `ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` di `.env`. Password admin wajib minimal 16 karakter. Tidak ada lagi kredensial admin bawaan di source code.
+
 ```bash
 php artisan key:generate
 php artisan migrate --seed
 php artisan serve
 ```
 
-API lokal berjalan di `http://127.0.0.1:8000`. Seeder menyiapkan data produk awal dan akun admin untuk penggunaan lokal. Kredensial awal didefinisikan di `backend/database/seeders/DatabaseSeeder.php`; jangan memakai password awal untuk situs publik.
+API lokal berjalan di `http://127.0.0.1:8000`. Seeder menyiapkan data produk awal dan membuat atau memperbarui akun admin dari nilai `ADMIN_*` di `.env`.
 
 ### 2. Siapkan frontend
 
@@ -115,8 +117,9 @@ Endpoint admin lain dan detail validasi tersedia di `backend/routes/api.php` ser
    php artisan config:cache
    ```
 
-6. Pastikan `storage/` dan `bootstrap/cache/` dapat ditulis oleh PHP. Jangan jalankan seeder produksi tanpa mengganti password admin awal.
-7. Cek `https://api.berkahjaya.rplxsata.com/api/products` dan coba alur pesanan, pelacakan, login admin, pengelolaan katalog, serta pengajuan reseller.
+6. Pastikan `storage/` dan `bootstrap/cache/` dapat ditulis oleh PHP. Hindari menjalankan `DatabaseSeeder` di produksi jika tidak ingin data katalog diatur ulang ke nilai seeder.
+7. Buat atau rotasi akun admin dengan mengisi `ADMIN_NAME`, `ADMIN_EMAIL`, dan password unik minimal 16 karakter di `.env`, lalu jalankan `php artisan config:clear` dan `php artisan db:seed --class=AdminUserSeeder --force`. Setelah itu jalankan kembali `php artisan config:cache`. Seeder admin ini tidak mengubah katalog produk.
+8. Cek `https://api.berkahjaya.rplxsata.com/api/products` dan coba alur pesanan, pelacakan, login admin, pengelolaan katalog, serta pengajuan reseller.
 
 ## Catatan keamanan
 
@@ -124,4 +127,19 @@ Endpoint admin lain dan detail validasi tersedia di `backend/routes/api.php` ser
 - Gunakan HTTPS untuk frontend dan API.
 - Gunakan password admin unik dan kuat di hosting.
 - Biarkan `APP_DEBUG=false` di produksi.
+- Kode pesanan baru memakai nilai acak. Endpoint pelacakan publik hanya mengembalikan kode, produk, jumlah, total, status, dan waktu; nama serta alamat pemesan tetap hanya tersedia di panel admin.
+- Endpoint pesanan, pelacakan, inquiry reseller, dan login memiliki batas permintaan per menit.
 - Setelah ada perubahan backend, deploy file backend yang berubah; setelah perubahan frontend atau URL API, build ulang dan unggah `dist/`.
+
+## Catatan proses VibeCoding
+
+Pengembangan dilakukan bertahap dengan bantuan AI untuk mengeksplorasi kebutuhan backend UMKM, memahami struktur React dan Laravel, mendiagnosis deployment API, serta menyempurnakan alur katalog dan pesanan. Keputusan fitur dan penerimaan hasil tetap ditinjau bersama pemilik proyek.
+
+| Tahap | Yang dikerjakan | Cara memeriksa hasil |
+| --- | --- | --- |
+| Perencanaan | Menentukan kebutuhan katalog, order, pelacakan, reseller, dan dashboard admin | Mencocokkan fitur dengan kebutuhan usaha |
+| Implementasi | Menghubungkan halaman React ke endpoint Laravel dan database | Membuka katalog API dan mencoba alur pada browser |
+| Debugging | Melacak kegagalan deploy, versi PHP, koneksi database, serta kasus edit-hapus produk | Membaca pesan error dan memeriksa hasil endpoint |
+| Iterasi | Membatasi data pribadi pada pelacakan, mengacak kode baru, dan menghapus kredensial bawaan | Review source, build frontend, lalu cek endpoint dan halaman live |
+
+Untuk bahan lomba, tambahkan bukti kerja tim yang benar-benar terjadi: prompt penting, perubahan yang dipilih atau ditolak, hasil pengecekan, serta cuplikan GitHub. Jangan menambahkan prompt atau hasil yang tidak pernah digunakan.

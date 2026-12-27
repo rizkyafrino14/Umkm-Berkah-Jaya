@@ -60,13 +60,13 @@ export default function TrackOrderPage() {
       eyebrow="Pelacakan Pesanan"
       title="Cek status"
       accent="pesanan"
-      subtitle="Masukkan kode pesanan unik Anda (contoh: BJ-001) untuk melihat progres pembuatan hingga siap dikirim atau diambil."
+      subtitle="Masukkan kode pada struk pesanan untuk melihat progres pembuatan hingga siap dikirim atau diambil."
     >
       <form onSubmit={handleSubmit} className="bj-card flex flex-col gap-3 p-5 sm:flex-row sm:p-6">
         <input
           type="text"
           className="bj-input font-medium tracking-wider uppercase"
-          placeholder="Masukkan kode pesanan (mis. BJ-001)"
+          placeholder="Masukkan kode pada struk pesanan"
           value={code}
           onChange={(e) => setCode(e.target.value)}
           required
@@ -120,10 +120,6 @@ export default function TrackOrderPage() {
 
           <dl className="mt-7 grid gap-4 border-t border-garis pt-5 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-krem/55">Nama Pemesan</dt>
-              <dd className="mt-0.5 font-medium">{order.customer_name}</dd>
-            </div>
-            <div>
               <dt className="text-krem/55">Produk</dt>
               <dd className="mt-0.5 font-medium">
                 {order.product_name} ({order.quantity} pak)
@@ -133,11 +129,10 @@ export default function TrackOrderPage() {
               <dt className="text-krem/55">Total Harga</dt>
               <dd className="mt-0.5 font-semibold text-aksen">{formatRp(order.total_price)}</dd>
             </div>
-            <div>
-              <dt className="text-krem/55">Alamat / Pengambilan</dt>
-              <dd className="mt-0.5 text-krem/80">{order.address}</dd>
-            </div>
           </dl>
+          <p className="mt-5 border-t border-garis pt-4 text-xs leading-relaxed text-krem/55">
+            Demi privasi, nama dan alamat tidak ditampilkan di halaman pelacakan. Hubungi Berkah Jaya bila perlu mengubah detail pesanan.
+          </p>
         </div>
       )}
     </PageShell>

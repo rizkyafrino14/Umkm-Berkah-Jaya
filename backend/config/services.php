@@ -39,4 +39,10 @@ return [
         'number' => env('WHATSAPP_NUMBER', '6285191333190'),
     ],
 
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Admin Berkah Jaya'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];

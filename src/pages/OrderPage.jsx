@@ -147,9 +147,9 @@ export default function OrderPage() {
       wide
       active="Pesan"
       eyebrow="Self-Ordering · Cetak Struk"
-      title="Pesan kulit lumpia &"
-      accent="dimsum"
-      subtitle="Pilih varian dari menu di kiri, lengkapi data, dan simpan untuk mendapatkan struk verifikasi pesanan lengkap dengan tanggal & kode unik."
+      title="Pesan produk"
+      accent="Berkah Jaya"
+      subtitle="Pilih produk yang tersedia di katalog, lengkapi data, lalu simpan untuk mendapatkan struk verifikasi dan kode pelacakan pesanan."
     >
       {result ? (
         <div className="bj-fade-in mx-auto grid max-w-4xl gap-6 md:grid-cols-[380px_1fr] md:items-start">

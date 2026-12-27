@@ -8,12 +8,12 @@ use Illuminate\Support\Facades\Route;
 
 // Endpoint publik
 Route::get('/products', [ProductController::class, 'index']);
-Route::post('/orders', [OrderController::class, 'store']);
-Route::get('/orders/track/{code}', [OrderController::class, 'track']);
-Route::post('/reseller-inquiries', [ResellerInquiryController::class, 'store']);
+Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1');
+Route::get('/orders/track/{code}', [OrderController::class, 'track'])->middleware('throttle:10,1');
+Route::post('/reseller-inquiries', [ResellerInquiryController::class, 'store'])->middleware('throttle:5,1');
 
 // Login Admin
-Route::post('/admin/login', [AuthController::class, 'login']);
+Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
 // Endpoint Admin (terproteksi Sanctum)
 Route::prefix('admin')->middleware('auth:sanctum')->group(function () {

@@ -73,7 +73,7 @@ class OrderController extends Controller
 
         if (! $order) {
             return response()->json([
-                'message' => 'Kode pesanan tidak ditemukan. Periksa kembali kode Anda (contoh: BJ-001).',
+                'message' => 'Kode pesanan tidak ditemukan. Periksa kembali kode pada struk Anda.',
             ], 404);
         }
 
@@ -81,8 +81,6 @@ class OrderController extends Controller
             'data' => [
                 'order_code' => $order->order_code,
                 'product_name' => $order->product_name,
-                'customer_name' => $order->customer_name,
-                'address' => $order->address,
                 'quantity' => $order->quantity,
                 'total_price' => $order->total_price,
                 'status' => $order->status,

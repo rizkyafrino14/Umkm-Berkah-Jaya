@@ -3,22 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\Product;
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@berkahjaya.id'],
-            [
-                'name' => 'Admin Berkah Jaya',
-                'password' => Hash::make('berkahjaya2026'),
-            ]
-        );
-
         $products = [
             [
                 'slug' => 'kulit-bulat-7cm',
@@ -77,5 +67,7 @@ class DatabaseSeeder extends Seeder
         foreach ($products as $item) {
             Product::updateOrCreate(['slug' => $item['slug']], $item);
         }
+
+        $this->call(AdminUserSeeder::class);
     }
 }

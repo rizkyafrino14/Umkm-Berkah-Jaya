@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Order extends Model
 {
@@ -47,11 +48,8 @@ class Order extends Model
 
     public static function generateCode(): string
     {
-        $lastId = (int) static::max('id');
-        $next = $lastId + 1;
         do {
-            $code = 'BJ-' . str_pad((string) $next, 3, '0', STR_PAD_LEFT);
-            $next++;
+            $code = 'BJ-' . Str::upper(Str::random(10));
         } while (static::where('order_code', $code)->exists());
 
         return $code;

@@ -15,7 +15,7 @@ Pemilik Berkah Jaya menjelaskan bahwa setiap lembar kulit diproduksi dengan menj
 - Pelacakan pesanan menggunakan kode pesanan.
 - Pengajuan reseller.
 - Panel admin untuk mengelola produk dan stok, memperbarui status pesanan, serta meninjau pengajuan reseller.
-- Tampilan responsif dan pilihan tema.
+- Tampilan responsif dan empat pilihan tema: Kopi Espresso, Krem & Kopi, Kertas & Terracotta, serta Gading & Daun Pisang.
 
 ## Teknologi
 
@@ -149,3 +149,15 @@ Pengembangan dilakukan bertahap dengan bantuan AI untuk mengeksplorasi kebutuhan
 | Iterasi | Membatasi data pribadi pada pelacakan, mengacak kode baru, dan menghapus kredensial bawaan | Review source, build frontend, lalu cek endpoint dan halaman live |
 
 Untuk bahan lomba, tambahkan bukti kerja tim yang benar-benar terjadi: prompt penting, perubahan yang dipilih atau ditolak, hasil pengecekan, serta cuplikan GitHub. Jangan menambahkan prompt atau hasil yang tidak pernah digunakan.
+
+### Prompt awal yang digunakan di Claude Code
+
+Berikut brief awal yang dibuat untuk mengarahkan pembuatan website. Prompt ini meminta sedikitnya tiga tema; implementasi saat ini menyediakan empat.
+
+```text
+Please create a landing page for "UMKM Berkah Jaya," a business specializing in the production of *lumpia* (spring roll) wrappers and *dim sum*, following the specifications provided in the e-guidebook. The website should incorporate animations created using Three.js. The technology stack is as follows:
+Frontend: React 19, Vite, Tailwind CSS 4, and Three.js.
+Backend: Laravel 13, PHP 8.4.1 (or newer), MySQL, and Laravel Sanctum.
+The frontend must interact with the backend via a JSON-based REST API.
+Additionally, please source appropriate assets that align with the chosen theme, ensuring that the original creator/source is credited for each. All features must be fully functional as intended. Please provide at least three different theme options for the website so that I may choose the one I prefer.
+```

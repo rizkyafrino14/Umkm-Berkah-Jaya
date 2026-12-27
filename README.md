@@ -2,6 +2,12 @@
 
 Website katalog dan pemesanan produk Berkah Jaya, usaha rumahan yang menjual kulit dimsum dan kulit lumpia. Proyek ini berisi frontend React dan API Laravel yang terpisah.
 
+## Observasi UMKM
+
+Pada 15 Desember 2026, tim melakukan observasi langsung ke Berkah Jaya untuk menggali informasi usaha secara lebih lengkap. Observasi ini mencakup cerita berdirinya usaha, jenis produk, harga tiap varian, serta proses produksi. Informasi tersebut menjadi bahan untuk menyusun isi katalog dan merancang fitur website agar sesuai dengan kebutuhan usaha.
+
+Pemilik Berkah Jaya menjelaskan bahwa setiap lembar kulit diproduksi dengan menjaga kebersihan dan sterilitas. Produksi menggunakan mesin modern, dengan kualitas yang dijaga dan harga yang tetap terjangkau bagi pelanggan.
+
 ## Fitur
 
 - Beranda berisi profil usaha, katalog, resep, tips penyimpanan, FAQ, dan kalkulator kebutuhan kulit.

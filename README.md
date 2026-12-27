@@ -161,3 +161,11 @@ Backend: Laravel 13, PHP 8.4.1 (or newer), MySQL, and Laravel Sanctum.
 The frontend must interact with the backend via a JSON-based REST API.
 Additionally, please source appropriate assets that align with the chosen theme, ensuring that the original creator/source is credited for each. All features must be fully functional as intended. Please provide at least three different theme options for the website so that I may choose the one I prefer.
 ```
+
+### Prompt lanjutan untuk UI, responsivitas, dan SEO
+
+Berikut bagian prompt lanjutan yang sudah dibagikan. Naskah aslinya memiliki sambungan berbahasa Indonesia setelah bagian kelima; sambungan tersebut belum dicantumkan karena teks lengkapnya belum tersedia.
+
+```text
+Overall, it’s still in very poor shape. You need to improve it—pay close attention to the UI and ensure it’s fully responsive across different devices, such as mobile phones and tablets. Also, consider SEO so that it appears on the first page of Google search results; you could use third-party tools to help streamline the SEO process. In short, you need a complete UI overhaul. Make the images look more realistic, and provide more detailed information.
+```

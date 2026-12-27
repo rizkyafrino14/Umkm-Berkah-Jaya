@@ -169,3 +169,13 @@ Berikut bagian prompt lanjutan yang sudah dibagikan. Naskah aslinya memiliki sam
 ```text
 Overall, it’s still in very poor shape. You need to improve it—pay close attention to the UI and ensure it’s fully responsive across different devices, such as mobile phones and tablets. Also, consider SEO so that it appears on the first page of Google search results; you could use third-party tools to help streamline the SEO process. In short, you need a complete UI overhaul. Make the images look more realistic, and provide more detailed information.
 ```
+
+### Prompt ke-3 untuk aksen visual
+
+```text
+Tambahkan aksen berupa irisan cabai dan sayuran lain yang sesuai dengan tema dim sum, agar halaman tidak terlihat kosong.
+```
+
+### Saran AI yang tidak dipakai
+
+AI menyarankan agar semua gambar dibuat menjadi animasi. Saran tersebut ditolak karena tim ingin foto produk tetap terlihat nyata dan informasi visual produk lebih mudah dipercaya. Animasi dipakai sebagai aksen pada bagian tertentu, bukan menggantikan seluruh foto.

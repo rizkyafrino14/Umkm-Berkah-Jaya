@@ -91,6 +91,7 @@ export default function AdminDashboard() {
 
   const [editingId, setEditingId] = useState(null)
   const [productForm, setProductForm] = useState(emptyProduct)
+  const [deletingProductId, setDeletingProductId] = useState(null)
   const [savingProduct, setSavingProduct] = useState(false)
 
   useEffect(() => {
@@ -229,7 +230,11 @@ export default function AdminDashboard() {
       setProducts((prev) => prev.map((item) => (item.id === id ? res.data : item)))
       flash('Status stok produk diperbarui.')
     } catch (err) {
-      setError(err.message)
+      setError(
+        err.message.startsWith('No query results for model')
+          ? 'Produk ini sudah tidak ada. Muat ulang katalog untuk melihat data terbaru.'
+          : err.message,
+      )
     }
   }
 
@@ -255,7 +260,19 @@ export default function AdminDashboard() {
       setEditingId(null)
       setProductForm(emptyProduct)
     } catch (err) {
-      setError(err.message)
+      if (editingId && err.message.startsWith('No query results for model')) {
+        setEditingId(null)
+        setProductForm(emptyProduct)
+        try {
+          const res = await api.adminProducts()
+          setProducts(res.data || [])
+        } catch {
+          // Tampilkan pesan utama; daftar bisa dimuat ulang lewat tombol dashboard.
+        }
+        setError('Produk yang sedang diedit sudah dihapus. Form edit dibatalkan; silakan pilih produk yang masih ada.')
+      } else {
+        setError(err.message)
+      }
     } finally {
       setSavingProduct(false)
     }
@@ -277,12 +294,31 @@ export default function AdminDashboard() {
 
   const handleDeleteProduct = async (id) => {
     if (!window.confirm('Hapus produk ini dari katalog?')) return
+    setDeletingProductId(id)
+    setError('')
     try {
       await api.deleteProduct(id)
       setProducts((prev) => prev.filter((p) => p.id !== id))
+      if (editingId === id) {
+        setEditingId(null)
+        setProductForm(emptyProduct)
+      }
       flash('Produk dihapus.')
     } catch (err) {
-      setError(err.message)
+      setError(
+        err.message.startsWith('No query results for model')
+          ? 'Produk ini sudah dihapus sebelumnya. Katalog telah disegarkan.'
+          : err.message,
+      )
+      if (err.message.startsWith('No query results for model')) {
+        setProducts((prev) => prev.filter((p) => p.id !== id))
+        if (editingId === id) {
+          setEditingId(null)
+          setProductForm(emptyProduct)
+        }
+      }
+    } finally {
+      setDeletingProductId(null)
     }
   }
 
@@ -787,7 +823,7 @@ export default function AdminDashboard() {
                 <div className="flex gap-2 pt-2">
                   <button
                     type="submit"
-                    disabled={savingProduct}
+                    disabled={savingProduct || (editingId !== null && deletingProductId === editingId)}
                     className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-merah px-5 text-sm font-medium text-krem transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
                   >
                     {savingProduct && <Spinner />}
@@ -846,17 +882,19 @@ export default function AdminDashboard() {
                           <div className="flex gap-3 text-xs font-medium">
                             <button
                               type="button"
+                              disabled={deletingProductId === p.id}
                               onClick={() => handleEditProduct(p)}
-                              className="text-aksen hover:underline"
+                              className="text-aksen hover:underline disabled:cursor-wait disabled:opacity-50"
                             >
                               Edit
                             </button>
                             <button
                               type="button"
+                              disabled={deletingProductId === p.id}
                               onClick={() => handleDeleteProduct(p.id)}
-                              className="text-merah hover:underline"
+                              className="text-merah hover:underline disabled:cursor-wait disabled:opacity-50"
                             >
-                              Hapus
+                              {deletingProductId === p.id ? 'Menghapus…' : 'Hapus'}
                             </button>
                           </div>
                         </td>

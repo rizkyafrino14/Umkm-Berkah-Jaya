@@ -148,6 +148,10 @@ Pengembangan dilakukan bertahap dengan bantuan AI untuk mengeksplorasi kebutuhan
 | Debugging | Melacak kegagalan deploy, versi PHP, koneksi database, serta kasus edit-hapus produk | Membaca pesan error dan memeriksa hasil endpoint |
 | Iterasi | Membatasi data pribadi pada pelacakan, mengacak kode baru, dan menghapus kredensial bawaan | Review source, build frontend, lalu cek endpoint dan halaman live |
 
+### Pemeriksaan bug scroll animasi dan menu tema
+
+Pada iterasi sebelumnya, halaman pernah terasa terkunci di adegan dimsum yang sedang dikukus. Hal serupa juga dilaporkan saat menu tema dibuka. Pemeriksaan ulang pada situs live menunjukkan halaman dapat digulir melewati adegan “Dikukus hangat” menuju bagian “Satu kulit, banyak kreasi”. Menu tema juga menutup saat halaman digulir, sehingga pada pemeriksaan ini tidak lagi mengunci scroll halaman. `overflow-hidden` yang masih ada pada area visual animasi dipakai untuk membatasi isi adegan di dalam viewport; pengguliran halaman tetap berjalan.
+
 Untuk bahan lomba, tambahkan bukti kerja tim yang benar-benar terjadi: prompt penting, perubahan yang dipilih atau ditolak, hasil pengecekan, serta cuplikan GitHub. Jangan menambahkan prompt atau hasil yang tidak pernah digunakan.
 
 ### Prompt awal yang digunakan di Claude Code

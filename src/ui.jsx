@@ -6,10 +6,12 @@ export const rupiah = (n) => 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3
 export const linkWa = (pesan) => `https://wa.me/${usaha.whatsapp}?text=${encodeURIComponent(pesan)}`
 
 export function Foto({ nama, alt, sizes, className = '' }) {
+  const direct = /^(https?:\/\/|\/)/i.test(nama || '')
+  const base = direct ? nama : `/foto/${nama}`
   return (
     <img
-      src={`/foto/${nama}-1200.webp`}
-      srcSet={`/foto/${nama}-640.webp 640w, /foto/${nama}-1200.webp 1200w`}
+      src={direct ? base : `${base}-1200.webp`}
+      srcSet={direct ? undefined : `${base}-640.webp 640w, ${base}-1200.webp 1200w`}
       sizes={sizes}
       alt={alt}
       loading="lazy"

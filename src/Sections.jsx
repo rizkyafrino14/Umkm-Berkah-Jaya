@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { produk, resep, simpan, tanyaJawab, usaha } from './data.js'
+import { caraPesan, kisah, konten, produk, resep, simpan, tanyaJawab, usaha } from './data.js'
 import { Foto, Judul, bungkus, linkWa, rupiah, tombol } from './ui.jsx'
 
 const bagian = 'relative py-24 sm:py-32'
@@ -8,7 +8,7 @@ export function Produk({ pilih }) {
   return (
     <section id="produk" className={`${bagian} tema-terang`}>
       <div className={bungkus}>
-        <Judul teks="Pilih sesuai jenis dimsum yang mau kamu buat.">Pilih ukuran kulitmu</Judul>
+        <Judul teks={konten.deskripsiProduk}>{konten.judulProduk}</Judul>
         <div className="mt-16 grid gap-x-10 gap-y-20 md:grid-cols-3">
           {produk.map((x, i) => (
             <article key={x.id} style={{ '--tunda': `${i * 260}ms` }} className="group flex flex-col">
@@ -23,22 +23,26 @@ export function Produk({ pilih }) {
                 <p className="font-hias text-2xl font-semibold text-perunggu">{rupiah(x.harga)}</p>
               </div>
               <p className="mt-4 text-kopi/75">{x.ket}</p>
-              <p className="mt-2 grow text-sm text-kopi/60">{x.isi} lembar per pak, tebal {x.tebal}. Cocok untuk {x.cocok.toLowerCase()}.</p>
-              <a href="#hitung" onClick={() => pilih(x.id)} className="mt-5 inline-flex min-h-11 items-center self-start border-b border-kopi/40 text-sm font-medium transition-colors hover:border-perunggu hover:text-perunggu">
-                Pesan ukuran ini
-              </a>
+              <p className="mt-2 grow text-sm text-kopi/60">{x.isi} lembar per pak{x.tebal && `, tebal ${x.tebal}`}{x.cocok && `. Cocok untuk ${x.cocok.toLowerCase()}.`}</p>
+              {x.is_available === false ? (
+                <span className="mt-5 inline-flex min-h-11 items-center self-start text-sm font-medium text-kopi/45">Stok sementara habis</span>
+              ) : (
+                <a href="#hitung" onClick={() => pilih(x.id)} className="mt-5 inline-flex min-h-11 items-center self-start border-b border-kopi/40 text-sm font-medium transition-colors hover:border-perunggu hover:text-perunggu">
+                  Pesan ukuran ini
+                </a>
+              )}
               </div>
             </article>
           ))}
         </div>
         <div id="lumpia" data-muncul="garis" className="mt-24 grid items-end gap-8 pt-10 md:grid-cols-[1.4fr_auto]">
           <div>
-            <p className="text-sm font-medium text-perunggu">Kami juga bikin</p>
-            <h3 className="mt-2 text-4xl font-medium sm:text-5xl">Kulit lumpia</h3>
-            <p className="mt-4 max-w-xl text-kopi/70">Untuk lumpia, sosis solo, dan jajanan gulung lainnya. Ukuran, isi per pak, dan harganya bisa kamu tanyakan langsung lewat WhatsApp.</p>
+            <p className="text-sm font-medium text-perunggu">{konten.labelLumpia}</p>
+            <h3 className="mt-2 text-4xl font-medium sm:text-5xl">{konten.judulLumpia}</h3>
+            <p className="mt-4 max-w-xl text-kopi/70">{konten.deskripsiLumpia}</p>
           </div>
           <a href={linkWa(`Halo ${usaha.nama}, saya mau tanya ukuran dan harga kulit lumpia.`)} target="_blank" rel="noreferrer" className={`${tombol} bg-merah justify-self-start`}>
-            Tanya harga kulit lumpia
+            {konten.tombolLumpia}
           </a>
         </div>
       </div>
@@ -46,17 +50,11 @@ export function Produk({ pilih }) {
   )
 }
 
-const caraPesan = [
-  ['Pilih ukuran', 'Tentukan kulit bulat atau kotak sesuai dimsum yang mau dibuat.'],
-  ['Kirim pesan', 'Hitung jumlahnya di kalkulator, lalu kirim lewat WhatsApp. Pesannya sudah terisi otomatis.'],
-  ['Terima kulit', 'Kami balas untuk memastikan stok, ongkos kirim, dan cara bayar.'],
-]
-
 export function CaraPesan() {
   return (
     <section id="pesan" className={`${bagian} tema-terang`}>
       <div className={bungkus}>
-        <Judul>Cara pesan</Judul>
+        <Judul>{konten.judulCaraPesan}</Judul>
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {caraPesan.map(([judul, teks], i) => (
             <li key={judul} data-muncul="garis" style={{ '--tunda': `${i * 350}ms` }} className="pt-6">
@@ -76,7 +74,7 @@ export function Resep() {
   return (
     <section id="resep" className={`${bagian} tema-terang`}>
       <div className={bungkus}>
-        <Judul teks="Empat resep, tinggal pilih mau masak yang mana.">Coba di dapurmu.</Judul>
+        <Judul teks={konten.deskripsiResep}>{konten.judulResep}</Judul>
         <div role="group" aria-label="Pilih resep" className="mt-10 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {resep.map((r, i) => (
             <button key={r.nama} type="button" aria-pressed={i === aktif} onClick={() => setAktif(i)} className="min-h-12 border border-kopi/20 px-3 py-2 text-sm font-medium transition-colors hover:border-perunggu aria-pressed:border-perunggu aria-pressed:bg-perunggu aria-pressed:text-krem">
@@ -132,7 +130,7 @@ export function Info() {
   return (
     <section id="tanya" className={`${bagian} bg-arang`}>
       <div className={bungkus}>
-        <Judul>Biar tetap lentur.</Judul>
+      <Judul>{konten.judulSimpan}</Judul>
         <div className="mt-12 grid border-y border-garis sm:grid-cols-3">
           {simpan.map(([tempat, lama, teks], i) => (
             <div key={tempat} data-muncul="naik" style={{ '--tunda': `${i * 220}ms` }} className="border-garis py-7 sm:px-6 sm:not-first:border-l max-sm:not-first:border-t">
@@ -143,7 +141,7 @@ export function Info() {
           ))}
         </div>
         <div className="mt-24 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-          <Judul>Sering ditanyakan.</Judul>
+        <Judul>{konten.judulFaq}</Judul>
           <div>
             {tanyaJawab.map(([tanya, jawab], i) => (
               <details key={tanya} data-muncul="naik" style={{ '--tunda': `${i * 130}ms` }} className="group border-t border-garis py-5">
@@ -162,24 +160,17 @@ export function Info() {
 }
 
 const kredit = [
-  ['daun bawang', 'HungryHuy', 'Finely_chopped_green_onion_on_cutting_board.jpg'],
+  ['daun bawang', 'HungryHuy', 'Finely_chopped_green_onion_on_cutting_board.jpg', 'https://www.hungryhuy.com/vietnamese-scallions-oil-garnish-recipe-cach-lam-mo-hanh/'],
   ['cabai', 'qoo monster', 'Sliced_red_chillis_in_soy.jpg'],
   ['wortel', 'Sunny Bunny', 'Slices_of_carrot.jpg'],
   ['kulit bulat', '褒忠國中 雲端網', 'Dumpling_wrappers_at_a_culinary_class_in_Baozhong_Junior_High_School_2014-10-31.jpg'],
-]
-
-const kisah = [
-  ['Berawal dari pasar', 'Idenya muncul dari budhe yang berjualan sosis solo di pasar. Dari situ terlihat peluang: orang selalu mencari kulit yang tipis, lentur, dan mudah dibentuk untuk jajanan mereka.'],
-  ['Didukung keluarga', 'Keluarga mendukung penuh. Dorongan itu bertemu dengan keinginan lama untuk punya usaha sendiri, dan jadilah Berkah Jaya.'],
-  ['Mesin pertama', 'Usaha ini dirintis dari nol, pelan-pelan, sampai akhirnya bisa membeli mesin pembuat kulit sendiri. Mesinnya dipesan khusus, harganya mahal, dan pengerjaannya memakan sekitar dua bulan.'],
-  ['Tetap bertahan', 'Kini tantangannya harga bahan baku yang terus naik. Kualitas kulit tetap dijaga, supaya pelanggan mendapat hasil yang sama setiap kali memesan.'],
 ]
 
 export function Kisah() {
   return (
     <section id="kisah" className={bagian}>
       <div className={bungkus}>
-        <Judul teks="Dari satu ide di pasar sampai dapur produksi di Tengaran.">Kisah Berkah Jaya</Judul>
+        <Judul teks={konten.deskripsiKisah}>{konten.judulKisah}</Judul>
         <ol className="mt-16 grid gap-x-10 gap-y-12 md:grid-cols-2">
           {kisah.map(([judul, isi], i) => (
             <li key={judul} data-muncul="garis" style={{ '--tunda': `${i * 220}ms` }} className="pt-6">
@@ -210,14 +201,14 @@ export function Penutup() {
         <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:items-start">
           <div>
             <div className="flex items-center gap-3.5">
-              <img src="/logo-bj.png" alt={`Logo ${usaha.nama}`} width="56" height="56" className="h-14 w-14 shrink-0 drop-shadow-[0_8px_18px_rgb(0_0_0/0.45)]" />
+              <img src={usaha.logo || '/logo-bj.png'} alt={`Logo ${usaha.nama}`} width="56" height="56" className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_8px_18px_rgb(0_0_0/0.45)]" />
               <div>
                 <p className="font-hias text-xl font-semibold leading-tight text-krem">{usaha.nama}</p>
                 <p className="text-xs text-aksen">Pesan langsung</p>
               </div>
             </div>
             <h2 className="mt-6 text-[clamp(3rem,6.5vw,5.25rem)] leading-[0.92] font-medium">
-              Siap bikin <span className="emas block text-aksen">dimsum?</span>
+              {konten.judulFooter} <span className="emas block text-aksen">{konten.aksenFooter}</span>
             </h2>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href={waPesan} target="_blank" rel="noreferrer" className={`${tombol} bg-merah`}>
@@ -259,8 +250,8 @@ export function Penutup() {
           <p className="text-sm text-krem/65">© 2026 {usaha.nama}.</p>
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-krem/45">
             Foto irisan dan kulit:{' '}
-            {kredit.map(([nama, oleh, berkas], i) => (
-              <span key={nama}>{i > 0 && ', '}<a className="underline hover:text-krem/70" href={`https://commons.wikimedia.org/wiki/File:${berkas}`} target="_blank" rel="noreferrer">{nama} oleh {oleh}</a></span>
+            {kredit.map(([nama, oleh, berkas, sumber], i) => (
+              <span key={nama}>{i > 0 && ', '}<a className="underline hover:text-krem/70" href={`https://commons.wikimedia.org/wiki/File:${berkas}`} target="_blank" rel="noreferrer">{nama} oleh {oleh}</a>{sumber && <> (<a className="underline hover:text-krem/70" href={sumber} target="_blank" rel="noreferrer">sumber asli</a>)</>}</span>
             ))}
             {' '}(<a className="underline hover:text-krem/70" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>).
             {' '}Foto <a className="underline hover:text-krem/70" href="https://commons.wikimedia.org/wiki/File:Wonton_wrapper.jpg" target="_blank" rel="noreferrer">kulit kotak oleh Susan Slater</a> (dipotong dan diubah warnanya, juga dipakai sebagai tekstur kulit 3D,{' '}

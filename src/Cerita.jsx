@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { produk, usaha } from './data.js'
+import { cerita, konten, produk, usaha } from './data.js'
 import { halus, useGulirHalus } from './gulir.js'
 import { rupiah, tombol } from './ui.jsx'
 
@@ -65,16 +65,18 @@ const kanan = `${bawah} md:top-1/2 md:right-[6vw] md:-mt-10 md:max-w-xs`
 
 export default function Cerita() {
   const ref = useRef(null)
-  useGulirHalus(ref, siapkan)
+  useGulirHalus(ref, siapkan, ADEGAN)
   const tipis = produk[0].tebal
+  const fotoHero = usaha.fotoHero || '/foto/kulit-bulat-640.webp'
+  const fotoHeroBawaan = fotoHero.startsWith('/foto/')
 
   return (
-    <section ref={ref} id="cerita" className="group !scroll-mt-0" style={{ height: `${ADEGAN * 130}vh` }}>
+    <section ref={ref} id="cerita" className="group !scroll-mt-0 h-[540svh] md:h-[780vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="latar absolute inset-0" />
         <img
-          src="/foto/kulit-bulat-640.webp"
-          srcSet="/foto/kulit-bulat-640.webp 640w, /foto/kulit-bulat-1200.webp 1200w"
+          src={fotoHero}
+          srcSet={fotoHeroBawaan ? '/foto/kulit-bulat-640.webp 640w, /foto/kulit-bulat-1200.webp 1200w' : undefined}
           sizes="(min-width: 768px) 26rem, 60vw"
           alt="Tumpukan kulit dimsum bulat"
           fetchPriority="high"
@@ -91,7 +93,7 @@ export default function Cerita() {
           </h1>
           <div className="md:landscape:mt-8 md:landscape:max-w-sm">
             <p className="text-krem/80 md:text-lg">
-              Kulit dimsum buatan rumahan. Tipis, lentur, dan gampang dibentuk, untuk dapurmu atau jualanmu.
+              {konten.deskripsiHero}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href="#produk" className={`${tombol} bg-merah`}>Lihat ukuran</a>
@@ -103,33 +105,29 @@ export default function Cerita() {
         </Teks>
 
         <Teks>
-          <h2 className={`${bawah} md:top-1/2 md:left-[6vw] md:-mt-12 ${judulBesar} !text-[clamp(2.25rem,4vw,4rem)] max-md:!bottom-44`}>
-            Bukan sekadar<br /><span className="emas">kulit.</span>
-          </h2>
-          <p className={`${kanan} text-krem/80`}>Ini yang menentukan dimsummu rapi atau sobek, kenyal atau keras.</p>
+          <h2 className={`${bawah} md:top-1/2 md:left-[6vw] md:-mt-12 ${judulBesar} !text-[clamp(2.25rem,4vw,4rem)] max-md:!bottom-44`}>{cerita[0][0]}</h2>
+          <p className={`${kanan} text-krem/80`}>{cerita[0][1]}</p>
         </Teks>
 
         <Teks>
-          <h2 className={`absolute inset-x-5 top-24 text-center ${judulBesar} !text-[clamp(3.25rem,8vw,8rem)]`}>Setipis <span className="emas">ini.</span></h2>
-          <p className="absolute inset-x-5 bottom-20 text-center text-krem/80">
-            Tebal {tipis}. Cukup tipis supaya isiannya yang terasa, cukup kuat supaya tidak bocor.
-          </p>
+          <h2 className={`absolute inset-x-5 top-24 text-center ${judulBesar} !text-[clamp(3.25rem,8vw,8rem)]`}>{cerita[1][0]}</h2>
+          <p className="absolute inset-x-5 bottom-20 text-center text-krem/80">{cerita[1][1].replace('± 0,6 mm', tipis)}</p>
         </Teks>
 
         <Teks>
-          <h2 className={`${kiri} ${judulBesar} max-md:!bottom-44`}>Diisi<br /><span className="emas">penuh.</span></h2>
-          <p className={`${bawah} text-krem/80 md:top-[68%] md:left-[6vw] md:max-w-xs`}>Satu sendok makan isian di tengah. Kulitnya tetap lentur mengikuti bentuk.</p>
+          <h2 className={`${kiri} ${judulBesar} max-md:!bottom-44`}>{cerita[2][0]}</h2>
+          <p className={`${bawah} text-krem/80 md:top-[68%] md:left-[6vw] md:max-w-xs`}>{cerita[2][1]}</p>
         </Teks>
 
         <Teks>
-          <h2 className={`${bawah} md:top-1/2 md:right-[6vw] md:-mt-20 md:text-right ${judulBesar} max-md:!bottom-44`}>Dilipat<br /><span className="emas">rapi.</span></h2>
-          <p className={`${bawah} text-krem/80 md:top-[66%] md:right-[6vw] md:max-w-xs md:text-right`}>Naikkan sisinya, cubit, rapikan. Jadilah siomay.</p>
+          <h2 className={`${bawah} md:top-1/2 md:right-[6vw] md:-mt-20 md:text-right ${judulBesar} max-md:!bottom-44`}>{cerita[3][0]}</h2>
+          <p className={`${bawah} text-krem/80 md:top-[66%] md:right-[6vw] md:max-w-xs md:text-right`}>{cerita[3][1]}</p>
         </Teks>
 
         <Teks>
-          <h2 className={`${kiri} ${judulBesar} max-md:!bottom-52`}>Dikukus<br /><span className="emas">hangat.</span></h2>
+          <h2 className={`${kiri} ${judulBesar} max-md:!bottom-52`}>{cerita[4][0]}</h2>
           <div className={`${bawah} md:top-[68%] md:left-[6vw] md:max-w-xs`}>
-            <p className="text-krem/80">15–20 menit, lalu siap disajikan.</p>
+            <p className="text-krem/80">{cerita[4][1]}</p>
             <a href="#hitung" className={`${tombol} mt-4 bg-merah`}>Hitung kebutuhanmu</a>
           </div>
         </Teks>

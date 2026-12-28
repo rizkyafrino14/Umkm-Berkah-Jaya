@@ -3,7 +3,8 @@ import Cerita from './Cerita.jsx'
 import Pameran from './Pameran.jsx'
 import Kalkulator from './Kalkulator.jsx'
 import { Produk, CaraPesan, Kisah, Resep, Info, Penutup } from './Sections.jsx'
-import { produk, usaha } from './data.js'
+import { produk, terapkanKonten, terapkanProduk, usaha } from './data.js'
+import { api } from './lib/api.js'
 import { linkWa } from './ui.jsx'
 import { useMuncul } from './muncul.js'
 import OrderPage from './pages/OrderPage.jsx'
@@ -65,7 +66,7 @@ function Header({ tema, setTema }) {
         }`}
       >
         <a href="#atas" className="inline-flex shrink-0 items-center gap-2.5 font-hias text-xl font-semibold whitespace-nowrap md:text-2xl">
-          <img src="/logo-bj.png" alt="" width="34" height="34" className="h-8 w-8 shrink-0 md:h-9 md:w-9" />
+          <img src={usaha.logo || '/logo-bj.png'} alt="" width="34" height="34" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
           <span>{usaha.nama}</span>
         </a>
 
@@ -187,6 +188,32 @@ export default function App() {
   const [pilihan, setPilihan] = useState(produk.find((x) => x.unggulan).id)
   const [route, setRoute] = useState(readRoute)
   const [tema, setTema] = useTema()
+  const [, setContentVersion] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    const refreshContent = async () => {
+      try {
+        const results = await Promise.allSettled([api.getSiteContent(), api.getProducts()])
+        if (!active) return
+        if (results[0].status === 'fulfilled') terapkanKonten(results[0].value.data)
+        if (results[1].status === 'fulfilled') {
+          const featured = terapkanProduk(results[1].value.data)
+          if (featured) setPilihan(featured.id)
+        }
+        setContentVersion((version) => version + 1)
+      } catch {
+        // Website tetap memakai konten bawaan jika API tidak tersedia.
+      }
+    }
+    const onContentUpdated = () => refreshContent()
+    refreshContent()
+    window.addEventListener('site-content-updated', onContentUpdated)
+    return () => {
+      active = false
+      window.removeEventListener('site-content-updated', onContentUpdated)
+    }
+  }, [])
 
   useEffect(() => {
     const onHash = () => {

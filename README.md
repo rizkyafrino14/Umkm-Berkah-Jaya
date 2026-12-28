@@ -89,6 +89,13 @@ Hasil frontend ada di `dist/`.
 | `GET` | `/api/orders/track/{code}` | Melacak pesanan |
 | `POST` | `/api/reseller-inquiries` | Mengirim pengajuan reseller |
 | `POST` | `/api/admin/login` | Login admin |
+| `GET` | `/api/site-content` | Konten publik untuk website |
+| `GET` | `/api/admin/me` | Memeriksa sesi admin (token) |
+| `POST` | `/api/admin/logout` | Keluar dari panel admin (token) |
+| `GET` | `/api/admin/site-content` | Membaca konten CMS (token) |
+| `PUT` | `/api/admin/site-content` | Menyimpan konten CMS (token) |
+| `POST` | `/api/admin/site-content/logo` | Mengunggah logo (token) |
+| `POST` | `/api/admin/site-content/image` | Mengunggah foto ter-crop sesuai jenis konten (token) |
 | `GET` | `/api/admin/products` | Daftar produk admin (token) |
 | `POST` | `/api/admin/products` | Menambah produk (token) |
 | `PUT` | `/api/admin/products/{id}` | Mengubah produk (token) |
@@ -96,8 +103,49 @@ Hasil frontend ada di `dist/`.
 | `GET` | `/api/admin/orders` | Daftar pesanan admin (token) |
 | `PATCH` | `/api/admin/orders/{id}/status` | Memperbarui status pesanan (token) |
 | `GET` | `/api/admin/reseller-inquiries` | Daftar inquiry reseller (token) |
+| `PATCH` | `/api/admin/reseller-inquiries/{id}/status` | Memperbarui status calon reseller (token) |
 
 Endpoint admin lain dan detail validasi tersedia di `backend/routes/api.php` serta controller pada `backend/app/Http/Controllers/Api/`.
+
+Panel CMS mengelompokkan konten usaha, halaman, resep, dan FAQ. Foto menerima JPG, PNG, atau WebP; editor menyediakan crop sebelum unggah. Logo berbentuk persegi, foto hero persegi, galeri rasio 4:5, dan foto resep rasio 4:3. Migrasi `site_settings` harus dijalankan sebelum endpoint konten dipakai.
+
+## Kesesuaian dengan penilaian VibeIT
+
+E-GuideBook memberi bobot pada lima aspek berikut. Tabel ini menjelaskan bagian proyek yang bisa ditunjukkan saat demo; tabel ini bukan prediksi nilai juri.
+
+| Aspek | Bobot | Bagian proyek yang ditunjukkan |
+| --- | ---: | --- |
+| Kesesuaian tema dan ide | 15% | Website berfokus pada UMKM Berkah Jaya, cerita usaha, katalog kulit dimsum dan lumpia, serta jalur pemesanan. |
+| Fungsionalitas | 25% | Katalog, kalkulator, pemesanan, struk, pelacakan, pengajuan reseller, autentikasi admin, CMS, pengelolaan produk dan status. |
+| UI/UX Design | 15% | Empat tema, navigasi dan interaksi, layout responsif, halaman admin yang dikelompokkan, dan penanganan scroll di adegan animasi. |
+| Kreativitas dan inovasi | 25% | Animasi Three.js, alur pemesanan khusus produk UMKM, kalkulator kebutuhan, dan konten edukasi resep serta penyimpanan. |
+| Implementasi VibeCoding | 20% | README mencatat brief, iterasi, keputusan yang diterima atau ditolak, dan perbaikan yang dipicu oleh temuan penggunaan. |
+
+## Materi yang diminta panitia
+
+Bagian ini menjadi daftar cek untuk pengumpulan lomba. Isi identitas tim, poster, video, dan surat pernyataan dengan data asli sebelum mengirim formulir.
+
+- [ ] Poster PDF maksimal 10 MB, dengan logo UII dan sekolah, foto serta nama anggota, nama tim dan sekolah, QR menuju repo publik ini, dan QR menuju video demo YouTube.
+- [ ] Video YouTube berdurasi 3–5 menit. Pembuka menampilkan identitas tim, anggota, sekolah, dan logo; isi menjelaskan karya lalu mendemokan alur website secara lengkap.
+- [ ] Repositori GitHub berstatus publik. Deskripsi dan URL repo sama dengan yang ditulis pada poster.
+- [ ] Surat pernyataan diisi lengkap untuk keaslian karya, penggunaan AI, anti-plagiarisme, dan kesediaan hadir di Informatics Expo UII 2026.
+- [ ] Pastikan poster, video, dan repo dapat dibuka tanpa permintaan akses serta menyebut proyek yang sama.
+
+Untuk video demo, prioritaskan alur pengunjung dari melihat produk sampai membuat dan melacak pesanan, lalu tunjukkan login admin, pengelolaan katalog, dan perubahan konten melalui CMS. Jelaskan proses vibe coding menggunakan riwayat prompt yang benar-benar dipakai dan keputusan tim, termasuk saran AI yang ditolak.
+
+## Kredit aset pihak ketiga
+
+Kredit ringkas juga ditampilkan di footer website. Tautan sumber dan lisensi yang tercatat untuk aset foto:
+
+| Aset | Kreator | Sumber | Lisensi |
+| --- | --- | --- | --- |
+| Daun bawang | HungryHuy / Huy Vu | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Finely_chopped_green_onion_on_cutting_board.jpg), [post asli](https://www.hungryhuy.com/vietnamese-scallions-oil-garnish-recipe-cach-lam-mo-hanh/) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Cabai | qoo monster | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sliced_red_chillis_in_soy.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Wortel | Sunny Bunny | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Slices_of_carrot.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kulit bulat | 褒忠國中 雲端網 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dumpling_wrappers_at_a_culinary_class_in_Baozhong_Junior_High_School_2014-10-31.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kulit pangsit | Susan Slater | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wonton_wrapper.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); foto dipotong dan warnanya diolah untuk tekstur visual. |
+
+Font dan paket perangkat lunak tercantum pada `package.json` dan `backend/composer.json`. Logo Berkah Jaya merupakan aset usaha; foto unggahan admin disimpan di server dan dikecualikan dari Git.
 
 ## Deployment
 
@@ -150,9 +198,7 @@ Pengembangan dilakukan bertahap dengan bantuan AI untuk mengeksplorasi kebutuhan
 
 ### Pemeriksaan bug scroll animasi dan menu tema
 
-Pada iterasi sebelumnya, halaman pernah terasa terkunci di adegan dimsum yang sedang dikukus. Hal serupa juga dilaporkan saat menu tema dibuka. Pemeriksaan ulang pada situs live menunjukkan halaman dapat digulir melewati adegan “Dikukus hangat” menuju bagian “Satu kulit, banyak kreasi”. Menu tema juga menutup saat halaman digulir, sehingga pada pemeriksaan ini tidak lagi mengunci scroll halaman. `overflow-hidden` yang masih ada pada area visual animasi dipakai untuk membatasi isi adegan di dalam viewport; pengguliran halaman tetap berjalan.
-
-Untuk bahan lomba, tambahkan bukti kerja tim yang benar-benar terjadi: prompt penting, perubahan yang dipilih atau ditolak, hasil pengecekan, serta cuplikan GitHub. Jangan menambahkan prompt atau hasil yang tidak pernah digunakan.
+Pada iterasi sebelumnya, halaman pernah terasa terkunci di adegan dimsum yang sedang dikukus. Hal serupa juga dilaporkan saat menu tema dibuka. Pemeriksaan pada situs live menunjukkan halaman dapat digulir melewati adegan “Dikukus hangat” menuju bagian “Satu kulit, banyak kreasi”. Di layar sentuh, swipe singkat pada adegan maju atau mundur satu langkah; menahan jari tidak memicu perpindahan adegan. `overflow-hidden` membatasi isi visual di viewport, sedangkan tinggi section tetap menyediakan jarak scroll halaman.
 
 ### Prompt awal yang digunakan di Claude Code
 
@@ -168,7 +214,7 @@ Additionally, please source appropriate assets that align with the chosen theme,
 
 ### Prompt lanjutan untuk UI, responsivitas, dan SEO
 
-Berikut bagian prompt lanjutan yang sudah dibagikan. Naskah aslinya memiliki sambungan berbahasa Indonesia setelah bagian kelima; sambungan tersebut belum dicantumkan karena teks lengkapnya belum tersedia.
+Berikut bagian prompt lanjutan yang dibagikan untuk perbaikan UI, responsivitas, dan SEO.
 
 ```text
 Overall, it’s still in very poor shape. You need to improve it—pay close attention to the UI and ensure it’s fully responsive across different devices, such as mobile phones and tablets. Also, consider SEO so that it appears on the first page of Google search results; you could use third-party tools to help streamline the SEO process. In short, you need a complete UI overhaul. Make the images look more realistic, and provide more detailed information.
@@ -183,3 +229,14 @@ Tambahkan aksen berupa irisan cabai dan sayuran lain yang sesuai dengan tema dim
 ### Saran AI yang tidak dipakai
 
 AI menyarankan agar semua gambar dibuat menjadi animasi. Saran tersebut ditolak karena tim ingin foto produk tetap terlihat nyata dan informasi visual produk lebih mudah dipercaya. Animasi dipakai sebagai aksen pada bagian tertentu, bukan menggantikan seluruh foto.
+
+### Iterasi dashboard dan CMS
+
+Setelah prompt awal, arahan berikutnya meminta dashboard admin yang sederhana, responsif di desktop, tablet, ponsel, dan perangkat lipat, lalu diperjelas menjadi panel yang mudah dicari dengan pola navigasi seperti Filament. Konten yang bisa berubah—identitas usaha, nomor telepon, logo, cerita, foto, resep, dan FAQ—dikelompokkan seperti CMS. Untuk foto, arahan meminta batas jenis dan rasio serta crop langsung sebelum unggah. Hasilnya berupa kelompok menu CMS, editor crop, validasi unggahan, dan tabel admin yang beralih menjadi kartu di layar sempit.
+
+### Cara memeriksa hasil
+
+- Jalankan frontend lokal dengan `npm run dev`, lalu buka tampilan utama dan panel admin di desktop serta ukuran layar kecil.
+- Jalankan `npm run build` untuk membuat keluaran frontend dan metadata crawl yang disiapkan proyek (`robots.txt` dan `sitemap.xml`). Pastikan URL usaha di pengaturan konten sudah benar sebelum build.
+- Jalankan migrasi Laravel sebelum mencoba API konten, lalu cek katalog publik, pemesanan, pelacakan, reseller, dan alur login admin pada lingkungan yang memakai database.
+- Untuk demo lomba, tampilkan alur dari sudut pandang pelanggan dan pengelola. README dan riwayat commit membantu menjelaskan iterasi, sementara juri tetap menilai berdasarkan karya yang diserahkan dan ketentuan panitia.

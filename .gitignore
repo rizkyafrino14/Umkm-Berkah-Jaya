@@ -15,5 +15,6 @@ backend/.env.*
 !backend/.env.example
 backend/vendor
 backend/node_modules
+backend/public/uploads/site/
 backend/storage/*.key
 opencode.json

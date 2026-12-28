@@ -21,7 +21,7 @@ export function Spinner() {
   )
 }
 
-export default function PageShell({ active = '', eyebrow, title, accent, subtitle, children, wide = false }) {
+export default function PageShell({ active = '', eyebrow, title, accent, subtitle, children, wide = false, adminPanel = false }) {
   const [buka, setBuka] = useState(false)
   const [tema, setTema] = useTema()
   const desktop = useMedia('(min-width: 768px)')
@@ -44,6 +44,17 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
 
   return (
     <div className="min-h-screen bg-kopi text-krem">
+      {adminPanel ? (
+        <header className="fixed inset-x-0 top-3 z-40 px-4 md:top-4 md:px-6">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-garis bg-arang/90 px-4 shadow-lg backdrop-blur-md md:px-5">
+            <a href="#/" className="inline-flex min-w-0 items-center gap-2.5 font-hias text-xl font-semibold text-krem md:text-2xl">
+              <img src={usaha.logo || '/logo-bj.png'} alt="" width="34" height="34" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
+              <span className="truncate">{usaha.nama}<span className="ml-2 hidden font-sans text-xs font-medium text-krem/55 sm:inline">· Panel Pengelola</span></span>
+            </a>
+            <a href="#/" className="shrink-0 rounded-full border border-garis px-4 py-2 text-xs font-medium text-krem/80 transition-colors hover:border-aksen hover:text-aksen">Lihat Website</a>
+          </div>
+        </header>
+      ) : (
       <header className="pointer-events-none fixed inset-x-0 top-3 z-40 px-4 md:top-4 md:px-6">
         <div
           className={`pointer-events-auto mx-auto flex h-14 w-full items-center overflow-hidden rounded-full border border-garis bg-arang/90 shadow-lg backdrop-blur-md transition-[max-width,padding,gap,box-shadow] duration-300 ease-halus ${
@@ -53,7 +64,7 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
           }`}
         >
           <a href="#/" className="inline-flex shrink-0 items-center gap-2.5 font-hias text-xl font-semibold whitespace-nowrap md:text-2xl">
-            <img src="/logo-bj.png" alt="" width="34" height="34" className="h-8 w-8 shrink-0 md:h-9 md:w-9" />
+            <img src={usaha.logo || '/logo-bj.png'} alt="" width="34" height="34" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
             <span>{usaha.nama}</span>
           </a>
 
@@ -151,6 +162,7 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
           </div>
         </nav>
       </header>
+      )}
 
       <main className="bj-hero-band px-5 pt-28 pb-16 sm:px-8">
         <div className={`bj-fade-in mx-auto ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
@@ -173,7 +185,7 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
         </div>
       </main>
 
-      <section className="bj-krem-strip px-5 py-8 sm:px-8">
+      {!adminPanel && <section className="bj-krem-strip px-5 py-8 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm">
           <div>
             <p className="font-hias text-xl font-semibold text-kopi">Butuh bantuan cepat?</p>
@@ -188,18 +200,18 @@ export default function PageShell({ active = '', eyebrow, title, accent, subtitl
             Chat WhatsApp
           </a>
         </div>
-      </section>
+      </section>}
 
       <footer className="border-t border-garis bg-kopi px-5 py-8 text-sm text-krem/55 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <p>© 2026 {usaha.nama} — {usaha.kota}.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p>{adminPanel ? `Panel Pengelola · © 2026 ${usaha.nama}` : `© 2026 ${usaha.nama} — ${usaha.kota}.`}</p>
+          {!adminPanel && <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a href="#/" className="transition-colors duration-200 ease-halus hover:text-aksen">Beranda</a>
             <a href="#/pesan" className="transition-colors duration-200 ease-halus hover:text-aksen">Pesan</a>
             <a href="#/cek-pesanan" className="transition-colors duration-200 ease-halus hover:text-aksen">Cek Pesanan</a>
             <a href="#/reseller" className="transition-colors duration-200 ease-halus hover:text-aksen">Reseller</a>
             <a href="#/admin" className="transition-colors duration-200 ease-halus hover:text-aksen">Admin</a>
-          </div>
+          </div>}
         </div>
       </footer>
     </div>

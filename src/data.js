@@ -7,6 +7,8 @@ export const usaha = {
   alamat: 'Cabean Kulon, Karang Duren, Kec. Tengaran',
   peta: 'https://www.google.com/maps/search/?api=1&query=-7.387041,110.519735',
   jam: '', // isi kalau sudah pasti, contoh: 'Senin–Sabtu, 07.00–16.00'
+  logo: '/logo-bj.png',
+  fotoHero: '/foto/kulit-bulat-640.webp',
   // Alamat web setelah deploy, tanpa garis miring di akhir. Contoh: 'https://lembarrasa.vercel.app'
   url: 'https://berkahjaya.rplxsata.com',
   // Kode dari Google Search Console (isi "content" pada meta google-site-verification).
@@ -14,6 +16,48 @@ export const usaha = {
   // Kalau true: Google diminta TIDAK mengindeks halaman.
   contoh: false,
 }
+
+export const konten = {
+  deskripsiHero: 'Kulit dimsum buatan rumahan. Tipis, lentur, dan gampang dibentuk, untuk dapurmu atau jualanmu.',
+  judulGaleri: 'Satu kulit, banyak kreasi',
+  subjudulGaleri: 'jadi apa saja',
+  deskripsiProduk: 'Pilih sesuai jenis dimsum yang mau kamu buat.',
+  judulProduk: 'Pilih ukuran kulitmu',
+  labelLumpia: 'Kami juga bikin',
+  judulLumpia: 'Kulit lumpia',
+  deskripsiLumpia: 'Untuk lumpia, sosis solo, dan jajanan gulung lainnya. Ukuran, isi per pak, dan harganya bisa kamu tanyakan langsung lewat WhatsApp.',
+  tombolLumpia: 'Tanya harga kulit lumpia',
+  judulCaraPesan: 'Cara pesan',
+  judulKisah: 'Kisah Berkah Jaya',
+  deskripsiKisah: 'Dari satu ide di pasar sampai dapur produksi di Tengaran.',
+  judulResep: 'Coba di dapurmu.',
+  deskripsiResep: 'Empat resep, tinggal pilih mau masak yang mana.',
+  judulSimpan: 'Biar tetap lentur.',
+  judulFaq: 'Sering ditanyakan.',
+  judulFooter: 'Siap bikin',
+  aksenFooter: 'dimsum?',
+}
+
+export const cerita = [
+  ['Bukan sekadar kulit.', 'Ini yang menentukan dimsummu rapi atau sobek, kenyal atau keras.'],
+  ['Setipis ini.', 'Tebal ± 0,6 mm. Cukup tipis supaya isiannya yang terasa, cukup kuat supaya tidak bocor.'],
+  ['Diisi penuh.', 'Satu sendok makan isian di tengah. Kulitnya tetap lentur mengikuti bentuk.'],
+  ['Dilipat rapi.', 'Naikkan sisinya, cubit, rapikan. Jadilah siomay.'],
+  ['Dikukus hangat.', '15–20 menit, lalu siap disajikan.'],
+]
+
+export const caraPesan = [
+  ['Pilih ukuran', 'Tentukan kulit bulat atau kotak sesuai dimsum yang mau dibuat.'],
+  ['Kirim pesan', 'Hitung jumlahnya di kalkulator, lalu kirim lewat WhatsApp. Pesannya sudah terisi otomatis.'],
+  ['Terima kulit', 'Kami balas untuk memastikan stok, ongkos kirim, dan cara bayar.'],
+]
+
+export const kisah = [
+  ['Berawal dari pasar', 'Idenya muncul dari budhe yang berjualan sosis solo di pasar. Dari situ terlihat peluang: orang selalu mencari kulit yang tipis, lentur, dan mudah dibentuk untuk jajanan mereka.'],
+  ['Didukung keluarga', 'Keluarga mendukung penuh. Dorongan itu bertemu dengan keinginan lama untuk punya usaha sendiri, dan jadilah Berkah Jaya.'],
+  ['Mesin pertama', 'Usaha ini dirintis dari nol, pelan-pelan, sampai akhirnya bisa membeli mesin pembuat kulit sendiri. Mesinnya dipesan khusus, harganya mahal, dan pengerjaannya memakan sekitar dua bulan.'],
+  ['Tetap bertahan', 'Kini tantangannya harga bahan baku yang terus naik. Kualitas kulit tetap dijaga, supaya pelanggan mendapat hasil yang sama setiap kali memesan.'],
+]
 
 export const produk = [
   { id: 'kecil', foto: 'kulit-bulat-kecil', nama: 'Kulit Bulat 7 cm', isi: 50, harga: 9000, tebal: '± 0,5 mm', cocok: 'Siomay mini', ket: 'Ukuran sekali suap, pas untuk jualan porsian.' },
@@ -93,3 +137,45 @@ export const pameran = [
   { foto: 'sajian', judul: 'Kuncup kukus', teks: 'Lipitan di puncak.' },
   { foto: 'kukus', judul: 'Hangat disajikan', teks: 'Langsung dari kukusan.' },
 ]
+
+const gantiArray = (asli, baru) => {
+  if (Array.isArray(baru)) asli.splice(0, asli.length, ...baru)
+}
+
+export function snapshotKonten() {
+  return JSON.parse(JSON.stringify({ usaha, konten, cerita, pameran, caraPesan, kisah, resep, simpan, tanyaJawab }))
+}
+
+export function terapkanKonten(data) {
+  if (!data || typeof data !== 'object') return
+  if (data.usaha) Object.assign(usaha, data.usaha)
+  if (data.konten) Object.assign(konten, data.konten)
+  gantiArray(cerita, data.cerita)
+  gantiArray(pameran, data.pameran)
+  gantiArray(caraPesan, data.caraPesan)
+  gantiArray(kisah, data.kisah)
+  gantiArray(resep, data.resep)
+  gantiArray(simpan, data.simpan)
+  gantiArray(tanyaJawab, data.tanyaJawab)
+}
+
+export function terapkanProduk(data) {
+  if (!Array.isArray(data) || data.length === 0) return null
+  const daftar = data
+    .filter((item) => item.kategori !== 'kulit_lumpia')
+    .map((item) => ({
+      id: item.id,
+      foto: item.foto || 'kulit-bulat',
+      nama: item.nama,
+      kategori: item.kategori,
+      isi: Number(item.isi),
+      harga: Number(item.harga),
+      tebal: item.tebal || '',
+      cocok: item.cocok || '',
+      ket: item.ket || '',
+      unggulan: Boolean(item.unggulan),
+      is_available: Boolean(item.is_available),
+    }))
+  if (daftar.length > 0) gantiArray(produk, daftar)
+  return daftar.find((item) => item.unggulan) || daftar[0] || null
+}

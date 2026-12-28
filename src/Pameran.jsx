@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { pameran } from './data.js'
+import { konten, pameran } from './data.js'
 import { useGulirHalus } from './gulir.js'
 import { Foto } from './ui.jsx'
 
@@ -26,15 +26,15 @@ function siapkan(el) {
 // Foto bergeser mendatar mengikuti gulir, dengan tulisan besar di belakangnya.
 export default function Pameran() {
   const ref = useRef(null)
-  useGulirHalus(ref, siapkan)
+  useGulirHalus(ref, siapkan, pameran.length)
   return (
-    <section ref={ref} id="kreasi" className="!scroll-mt-0 bg-kopi" style={{ height: `${pameran.length * 75}vh` }}>
+    <section ref={ref} id="kreasi" className="!scroll-mt-0 h-[250svh] bg-kopi md:h-[375vh]">
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden portrait:pt-44 landscape:pt-20">
         <h2 className="absolute top-24 inset-x-5 text-center text-4xl leading-none font-semibold md:inset-x-auto md:left-[6vw] md:text-left">
-          Satu kulit,<span className="emas block">banyak kreasi</span>
+          {konten.judulGaleri}
         </h2>
         <p data-kata aria-hidden="true" className="pointer-events-none absolute inset-x-0 text-center text-[19vw] leading-none whitespace-nowrap text-krem/[0.07] font-hias italic">
-          jadi apa saja
+          {konten.subjudulGaleri}
         </p>
         <div data-jalur className="relative flex gap-6 will-change-transform [--lebar:min(72vw,26rem,48svh)] portrait:[--lebar:min(72vw,26rem,calc((100svh_-_22rem)*0.8))]" style={{ paddingInline: 'calc(50% - var(--lebar) / 2)' }}>
           {pameran.map((g) => (

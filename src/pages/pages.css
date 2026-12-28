@@ -54,6 +54,174 @@
   backdrop-filter: blur(10px);
 }
 
+/* Admin: permukaan terang dan tabel padat, mengikuti panel CMS modern. */
+.bj-admin {
+  --color-kopi: #f1f3f1;
+  --color-arang: #ffffff;
+  --color-krem: #202923;
+  --color-aksen: #326b43;
+  --color-perunggu: #9a6a36;
+  --color-merah: #d65d3c;
+  --color-garis: #e4e9e4;
+  min-height: 100vh;
+  background: #f1f3f1;
+  color: #202923;
+}
+
+.bj-admin .bj-card,
+html[data-tema] .bj-admin .bj-card {
+  border: 1px solid #e5e9e5;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(25 42 30 / 0.035);
+  backdrop-filter: none;
+}
+
+.bj-admin .bj-input,
+html[data-tema] .bj-admin .bj-input {
+  border: 1px solid #dfe5df;
+  background: #fff;
+  color: #202923;
+  border-radius: 0.8rem;
+}
+
+.bj-admin .bj-input::placeholder,
+html[data-tema] .bj-admin .bj-input::placeholder {
+  color: #858e87;
+}
+
+.bj-admin .bj-input:focus,
+html[data-tema] .bj-admin .bj-input:focus {
+  border-color: #6a9b75;
+  box-shadow: 0 0 0 3px rgb(50 107 67 / 0.12);
+}
+
+.bj-admin .bg-merah,
+html[data-tema] .bj-admin .bg-merah {
+  color: #fff;
+}
+
+.bj-admin input,
+.bj-admin select,
+.bj-admin textarea {
+  color-scheme: light;
+}
+
+.bj-admin table thead {
+  background: #f7f9f7;
+  color: #68746b;
+}
+
+.bj-admin table th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.bj-admin table tbody tr {
+  transition: background-color 0.16s ease;
+}
+
+.bj-admin table tbody tr:hover {
+  background: #f7f9f7;
+}
+
+.bj-admin button:disabled {
+  cursor: not-allowed;
+}
+
+/* Keep the admin panel in separate logical panes when a foldable viewport spans two screens. */
+@supports (width: env(viewport-segment-width 0 0)) {
+  @media (horizontal-viewport-segments: 2) {
+    .bj-admin-header-content {
+      width: 100%;
+      max-width: none;
+      padding-inline: 0;
+    }
+
+    .bj-admin-header-row {
+      display: grid;
+      grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+      column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    }
+
+    .bj-admin-header-row > a {
+      grid-column: 1;
+      padding-left: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    .bj-admin .bj-admin-desktop-tabs,
+    .bj-admin .bj-admin-compact-tabs {
+      display: none;
+    }
+
+    .bj-admin-header-row > div {
+      grid-column: 2;
+      justify-self: end;
+      padding-right: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    .bj-admin-layout {
+      width: 100%;
+      max-width: none;
+      grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+      column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+      padding-inline: 0;
+    }
+
+    .bj-admin-layout > aside {
+      display: block;
+      grid-column: 1;
+      padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    .bj-admin .bj-admin-rail {
+      align-items: stretch;
+    }
+
+    .bj-admin .bj-admin-rail > button {
+      display: flex;
+      width: 100%;
+      height: auto;
+      min-height: 44px;
+      justify-content: flex-start;
+      padding-inline: 0.75rem;
+    }
+
+    .bj-admin-nav-label {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: nowrap;
+    }
+
+    .bj-admin-layout > main {
+      grid-column: 2;
+      min-width: 0;
+      padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    .bj-admin-summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bj-admin-product-layout,
+    .bj-admin-content-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bj-admin .bj-admin-wide-table {
+      display: none;
+    }
+
+    .bj-admin .bj-admin-fold-cards {
+      display: block;
+    }
+  }
+}
+
 .bj-hero-band {
   background:
     radial-gradient(ellipse 70% 60% at 85% 15%, rgb(217 165 102 / 0.16), transparent 65%),

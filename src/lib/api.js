@@ -22,11 +22,11 @@ export const setAdminToken = (token) => {
 }
 
 async function request(path, options = {}) {
-  const { method = 'GET', body, auth = false } = options
+  const { method = 'GET', body, formData, auth = false } = options
   const headers = {
     Accept: 'application/json',
   }
-  if (body !== undefined) {
+  if (body !== undefined && !formData) {
     headers['Content-Type'] = 'application/json'
   }
   if (auth) {
@@ -39,7 +39,7 @@ async function request(path, options = {}) {
     res = await fetch(`${API_BASE}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: formData || (body !== undefined ? JSON.stringify(body) : undefined),
     })
   } catch {
     throw new Error('Tidak dapat terhubung ke server API. Pastikan backend Laravel sudah berjalan.')
@@ -57,6 +57,7 @@ async function request(path, options = {}) {
 export const api = {
   // Publik
   getProducts: () => request('/products'),
+  getSiteContent: () => request('/site-content'),
   createOrder: (payload) => request('/orders', { method: 'POST', body: payload }),
   trackOrder: (code) => request(`/orders/track/${encodeURIComponent(code.trim().toUpperCase())}`),
   createResellerInquiry: (payload) => request('/reseller-inquiries', { method: 'POST', body: payload }),
@@ -72,6 +73,19 @@ export const api = {
   updateProduct: (id, payload) => request(`/admin/products/${id}`, { method: 'PUT', body: payload, auth: true }),
   deleteProduct: (id) => request(`/admin/products/${id}`, { method: 'DELETE', auth: true }),
   toggleProductStock: (id) => request(`/admin/products/${id}/toggle-stock`, { method: 'PATCH', auth: true }),
+  adminSiteContent: () => request('/admin/site-content', { auth: true }),
+  saveSiteContent: (payload) => request('/admin/site-content', { method: 'PUT', body: payload, auth: true }),
+  uploadSiteLogo: (file) => {
+    const formData = new FormData()
+    formData.append('logo', file)
+    return request('/admin/site-content/logo', { method: 'POST', formData, auth: true })
+  },
+  uploadSiteImage: (file, kind) => {
+    const formData = new FormData()
+    formData.append('image', file)
+    formData.append('kind', kind)
+    return request('/admin/site-content/image', { method: 'POST', formData, auth: true })
+  },
 
   // Admin Pesanan
   adminOrders: (status = '') =>

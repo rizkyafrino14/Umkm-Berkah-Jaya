@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PageShell, { Spinner } from './PageShell.jsx'
 import { api, setAdminToken } from '../lib/api.js'
+import { usaha } from '../data.js'
 
 export default function AdminLoginPage({ onLogin }) {
   const [email, setEmail] = useState('')
@@ -29,13 +30,14 @@ export default function AdminLoginPage({ onLogin }) {
       title="Login"
       accent="Admin"
       subtitle="Masuk untuk mengelola katalog produk, stok, pesanan masuk, dan inquiry reseller Berkah Jaya."
+      adminPanel
     >
       <div className="mx-auto max-w-md">
         <form onSubmit={handleSubmit} className="bj-card space-y-5 p-7 sm:p-9">
           <div className="flex items-center gap-3.5 border-b border-garis pb-5">
-            <img src="/logo-bj.png" alt="" width="44" height="44" className="h-11 w-11 shrink-0 rounded-xl border border-garis bg-kopi/60 p-1" />
+            <img src={usaha.logo || '/logo-bj.png'} alt="" width="44" height="44" className="h-11 w-11 shrink-0 rounded-xl border border-garis bg-kopi/60 p-1 object-contain" />
             <div>
-              <h2 className="font-hias text-2xl leading-tight font-semibold text-krem">Berkah Jaya</h2>
+              <h2 className="font-hias text-2xl leading-tight font-semibold text-krem">{usaha.nama}</h2>
               <p className="text-xs text-krem/60">Akses khusus pengelola toko</p>
             </div>
           </div>

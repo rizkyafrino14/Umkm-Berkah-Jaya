@@ -387,6 +387,7 @@ export default function OrderPage() {
                 </div>
               )}
               <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block text-xs text-krem/70">Nama lengkap <span className="text-merah">*</span>
                 <input
                   type="text"
                   className="bj-input"
@@ -396,16 +397,25 @@ export default function OrderPage() {
                   onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
                   required
                 />
+                </label>
+                <label className="block text-xs text-krem/70">No. WhatsApp / HP (angka saja) <span className="text-merah">*</span>
                 <input
                   type="tel"
                   className="bj-input"
-                  placeholder="No. WhatsApp / HP"
+                  inputMode="numeric"
+                  pattern="[0-9]{10,20}"
+                  maxLength={20}
+                  autoComplete="tel-national"
+                  title="Masukkan 10 sampai 20 angka tanpa spasi atau tanda baca."
+                  placeholder="No. WhatsApp / HP (angka saja)"
                   aria-label="No. WhatsApp / HP"
                   value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 20) })}
                   required
                 />
+                </label>
               </div>
+              <label className="block text-xs text-krem/70">Alamat pengiriman atau pengambilan <span className="text-merah">*</span>
               <textarea
                 rows="2"
                 className="bj-input"
@@ -415,6 +425,7 @@ export default function OrderPage() {
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
                 required
               />
+              </label>
               <input
                 type="text"
                 className="bj-input"

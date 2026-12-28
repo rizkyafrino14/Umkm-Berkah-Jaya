@@ -14,7 +14,7 @@ class ResellerInquiryController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'business_name' => ['nullable', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'string', 'regex:/^[0-9]{10,20}$/'],
             'email' => ['nullable', 'email', 'max:120'],
             'city' => ['required', 'string', 'max:120'],
             'estimated_volume' => ['required', 'string', 'max:120'],

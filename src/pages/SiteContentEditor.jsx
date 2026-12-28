@@ -3,12 +3,12 @@ import PhotoField from './PhotoField.jsx'
 
 const inputClass = 'bj-input'
 
-function Field({ label, value, onChange, multiline = false, hint }) {
+function Field({ label, value, onChange, multiline = false, hint, required = true, type = 'text', inputMode, pattern, maxLength }) {
   const Control = multiline ? 'textarea' : 'input'
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium text-krem/80">{label}</span>
-      <Control className={inputClass} rows={multiline ? 3 : undefined} value={value ?? ''} onChange={(event) => onChange(event.target.value)} />
+      <span className="mb-1.5 block text-xs font-medium text-krem/80">{label}{required ? <span className="ml-1 text-merah" aria-hidden="true">*</span> : <span className="ml-1 text-krem/45">(opsional)</span>}</span>
+      <Control className={inputClass} type={multiline ? undefined : type} inputMode={inputMode} pattern={pattern} maxLength={maxLength} required={required} rows={multiline ? 3 : undefined} value={value ?? ''} onChange={(event) => onChange(event.target.value)} />
       {hint && <span className="mt-1 block text-[11px] text-krem/50">{hint}</span>}
     </label>
   )
@@ -71,8 +71,8 @@ export default function SiteContentEditor({ value, onChange, onUploadImage, savi
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h2 className="font-hias text-3xl font-medium">Konten Website</h2><p className="mt-1 text-sm text-krem/60">Ubah informasi usaha dan teks yang tampil di halaman publik.</p></div>
-        <button type="submit" form="site-content-form" disabled={saving} className="inline-flex min-h-11 items-center justify-center rounded-full bg-merah px-5 text-sm font-semibold text-krem disabled:opacity-60">{saving ? 'Menyimpan…' : 'Simpan Semua Perubahan'}</button>
+        <p className="text-sm text-krem/60">Ubah informasi usaha dan teks yang tampil di halaman publik. Kolom bertanda * wajib diisi.</p>
+        <button type="submit" form="site-content-form" disabled={saving} className="inline-flex min-h-11 items-center justify-center rounded-full bg-merah px-5 text-sm font-semibold text-krem disabled:opacity-60">{saving ? 'Menyimpan…' : 'Simpan Perubahan'}</button>
       </div>
 
       <div className="bj-admin-content-layout grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
@@ -89,19 +89,19 @@ export default function SiteContentEditor({ value, onChange, onUploadImage, savi
         {activeGroup === 'identity' && <Section title="Identitas usaha" description="Informasi dasar yang dipakai di header, kontak, dan hasil pencarian.">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Nama usaha" value={value.usaha.nama} onChange={(v) => update('usaha', 'nama', v)} />
-            <Field label="Kota / wilayah" value={value.usaha.kota} onChange={(v) => update('usaha', 'kota', v)} />
-            <Field label="Nomor WhatsApp (format internasional, angka saja)" value={value.usaha.whatsapp} onChange={(v) => update('usaha', 'whatsapp', v)} />
-            <Field label="Jam operasional" value={value.usaha.jam} onChange={(v) => update('usaha', 'jam', v)} />
-            <Field label="Alamat" value={value.usaha.alamat} onChange={(v) => update('usaha', 'alamat', v)} />
-            <Field label="Tautan peta" value={value.usaha.peta} onChange={(v) => update('usaha', 'peta', v)} />
+            <Field label="Kota / wilayah" value={value.usaha.kota} required={false} onChange={(v) => update('usaha', 'kota', v)} />
+            <Field label="Nomor WhatsApp (10–20 angka)" value={value.usaha.whatsapp} type="tel" inputMode="numeric" pattern="[0-9]{10,20}" maxLength={20} onChange={(v) => update('usaha', 'whatsapp', v.replace(/\D/g, '').slice(0, 20))} />
+            <Field label="Jam operasional" value={value.usaha.jam} required={false} onChange={(v) => update('usaha', 'jam', v)} />
+            <Field label="Alamat" value={value.usaha.alamat} required={false} onChange={(v) => update('usaha', 'alamat', v)} />
+            <Field label="Tautan peta" value={value.usaha.peta} required={false} onChange={(v) => update('usaha', 'peta', v)} />
           </div>
           <PhotoField label="Logo usaha" value={value.usaha.logo} kind="logo" help="Dipakai di header dan footer." onChange={(url) => update('usaha', 'logo', url)} onUpload={onUploadImage} />
         </Section>}
 
         {activeGroup === 'seo' && <Section title="SEO dan domain" description="Pengaturan nama domain dan verifikasi situs di Google Search Console.">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Alamat website" value={value.usaha.url} onChange={(v) => update('usaha', 'url', v)} />
-            <Field label="Kode verifikasi Google" value={value.usaha.verifikasiGoogle} onChange={(v) => update('usaha', 'verifikasiGoogle', v)} />
+            <Field label="Alamat website" value={value.usaha.url} required={false} onChange={(v) => update('usaha', 'url', v)} />
+            <Field label="Kode verifikasi Google" value={value.usaha.verifikasiGoogle} required={false} onChange={(v) => update('usaha', 'verifikasiGoogle', v)} />
           </div>
           <label className="flex items-start gap-3 border-t border-garis pt-4 text-xs text-krem/75">
             <input type="checkbox" checked={Boolean(value.usaha.contoh)} onChange={(event) => update('usaha', 'contoh', event.target.checked)} className="mt-0.5 accent-[var(--aksen)]" />
@@ -142,7 +142,6 @@ export default function SiteContentEditor({ value, onChange, onUploadImage, savi
           <div className="space-y-3">{value.tanyaJawab.map((item, i) => <div key={i} className="grid gap-3 rounded-2xl border border-garis p-4 md:grid-cols-2"><Field label="Pertanyaan" value={item[0]} onChange={(v) => setPair('tanyaJawab', i, 0, v)} /><Field label="Jawaban" value={item[1]} multiline onChange={(v) => setPair('tanyaJawab', i, 1, v)} /></div>)}</div>
         </Section>}
 
-        <div className="flex justify-end"><button type="submit" disabled={saving} className="inline-flex min-h-11 items-center justify-center rounded-full bg-merah px-6 text-sm font-semibold text-krem disabled:opacity-60">{saving ? 'Menyimpan…' : 'Simpan Semua Perubahan'}</button></div>
       </form>
       </div>
     </div>

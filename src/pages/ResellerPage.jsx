@@ -81,7 +81,7 @@ export default function ResellerPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="r_name" className="mb-1.5 block text-sm text-krem/80">
-                Nama Lengkap
+                Nama Lengkap <span className="text-merah">*</span>
               </label>
               <input
                 id="r_name"
@@ -111,15 +111,20 @@ export default function ResellerPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="r_phone" className="mb-1.5 block text-sm text-krem/80">
-                No. WhatsApp / HP
+                No. WhatsApp / HP <span className="text-merah">*</span>
               </label>
               <input
                 id="r_phone"
                 type="tel"
+                inputMode="numeric"
+                pattern="[0-9]{10,20}"
+                maxLength={20}
+                autoComplete="tel-national"
+                title="Masukkan 10 sampai 20 angka tanpa spasi atau tanda baca."
                 className="bj-input"
-                placeholder="08xxxxxxxxxx"
+                placeholder="08xxxxxxxxxx (angka saja)"
                 value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 20) })}
                 required
               />
             </div>
@@ -141,7 +146,7 @@ export default function ResellerPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="r_city" className="mb-1.5 block text-sm text-krem/80">
-                Kota / Kabupaten
+                Kota / Kabupaten <span className="text-merah">*</span>
               </label>
               <input
                 id="r_city"
@@ -155,7 +160,7 @@ export default function ResellerPage() {
             </div>
             <div>
               <label htmlFor="r_vol" className="mb-1.5 block text-sm text-krem/80">
-                Perkiraan Kebutuhan / Minggu
+                Perkiraan Kebutuhan / Minggu <span className="text-merah">*</span>
               </label>
               <input
                 id="r_vol"
@@ -171,7 +176,7 @@ export default function ResellerPage() {
 
           <div>
             <label htmlFor="r_msg" className="mb-1.5 block text-sm text-krem/80">
-              Pesan / Rincian Kebutuhan
+              Pesan / Rincian Kebutuhan (opsional)
             </label>
             <textarea
               id="r_msg"

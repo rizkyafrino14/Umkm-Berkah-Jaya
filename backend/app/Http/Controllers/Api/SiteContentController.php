@@ -56,12 +56,13 @@ class SiteContentController extends Controller
     public function uploadImage(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'kind' => ['required', 'in:logo,hero,gallery,recipe'],
+            'kind' => ['required', 'in:logo,product,hero,gallery,recipe'],
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $rules = match ($validated['kind']) {
             'logo' => ['dimensions:min_width=640,min_height=640,ratio=1/1'],
+            'product' => ['dimensions:min_width=1000,min_height=1000,ratio=1/1'],
             'hero' => ['dimensions:min_width=1000,min_height=1000,ratio=1/1'],
             'gallery' => ['dimensions:min_width=1000,min_height=1250,ratio=4/5'],
             'recipe' => ['dimensions:min_width=1200,min_height=900,ratio=4/3'],
@@ -70,13 +71,14 @@ class SiteContentController extends Controller
 
         $hostingerPublicDirectory = dirname(base_path()).DIRECTORY_SEPARATOR.'public_html';
         $publicRoot = is_dir($hostingerPublicDirectory) ? $hostingerPublicDirectory : public_path();
-        $directory = $publicRoot.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.'site';
+        $uploadGroup = $validated['kind'] === 'product' ? 'products' : 'site';
+        $directory = $publicRoot.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$uploadGroup;
         File::ensureDirectoryExists($directory, 0755, true);
 
         $file = $validated['image'];
         $filename = Str::uuid().'.'.$file->extension();
         $file->move($directory, $filename);
-        $url = rtrim((string) config('app.url'), '/').'/uploads/site/'.$filename;
+        $url = rtrim((string) config('app.url'), '/').'/uploads/'.$uploadGroup.'/'.$filename;
 
         return response()->json(['data' => ['image_url' => $url]], Response::HTTP_CREATED);
     }

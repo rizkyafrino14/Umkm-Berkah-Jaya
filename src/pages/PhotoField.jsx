@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const PRESETS = {
   logo: { title: 'Logo usaha', width: 640, height: 640, minWidth: 640, minHeight: 640, ratioLabel: '1:1 persegi' },
+  product: { title: 'Foto produk', width: 1200, height: 1200, minWidth: 1000, minHeight: 1000, ratioLabel: '1:1 persegi' },
   hero: { title: 'Foto cerita pembuka', width: 1000, height: 1000, minWidth: 1000, minHeight: 1000, ratioLabel: '1:1 persegi' },
   gallery: { title: 'Foto galeri', width: 1000, height: 1250, minWidth: 1000, minHeight: 1250, ratioLabel: '4:5 potret' },
   recipe: { title: 'Foto resep', width: 1200, height: 900, minWidth: 1200, minHeight: 900, ratioLabel: '4:3 lanskap' },

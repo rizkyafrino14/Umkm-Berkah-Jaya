@@ -5,6 +5,7 @@ import { api, formatRp, getAdminToken, setAdminToken } from '../lib/api.js'
 import { snapshotKonten, terapkanKonten } from '../data.js'
 import SiteContentEditor from './SiteContentEditor.jsx'
 import AdminOverview from './AdminOverview.jsx'
+import PhotoField from './PhotoField.jsx'
 
 const ORDER_STATUSES = [
   'Menunggu Konfirmasi',
@@ -20,6 +21,7 @@ const emptyProduct = {
   kategori: 'kulit_dimsum',
   isi: 40,
   harga: 10000,
+  foto: '',
   tebal: '',
   cocok: '',
   ket: '',
@@ -252,7 +254,7 @@ export default function AdminDashboard() {
     setError('')
     try {
       const response = await api.uploadSiteImage(file, kind)
-      flash('Foto berhasil diunggah. Simpan perubahan konten untuk menerapkannya ke website.')
+      flash('Foto berhasil diunggah. Simpan form untuk menerapkannya.')
       return response.data.image_url
     } catch (err) {
       setError(err.message)
@@ -351,6 +353,7 @@ export default function AdminDashboard() {
       kategori: p.kategori || 'kulit_dimsum',
       isi: p.isi || 40,
       harga: p.harga || 0,
+      foto: p.foto || '',
       tebal: p.tebal || '',
       cocok: p.cocok || '',
       ket: p.ket || '',
@@ -614,6 +617,15 @@ export default function AdminDashboard() {
                     required
                   />
                 </div>
+
+                <PhotoField
+                  label="Foto produk"
+                  value={productForm.foto}
+                  kind="product"
+                  help="JPG, PNG, atau WebP. Crop persegi, minimal 1000 × 1000 px."
+                  onChange={(url) => setProductForm((current) => ({ ...current, foto: url }))}
+                  onUpload={handleImageUpload}
+                />
 
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-krem/80">Keterangan Singkat</label>

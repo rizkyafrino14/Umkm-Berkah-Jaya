@@ -6,71 +6,63 @@ export const halus = (a, b, x) => {
   return t * t * (3 - 2 * t)
 }
 
-// Memanggil gambar(kemajuan, detik) tiap frame selama bagian ini terlihat.
-// Kemajuan mengejar posisi gulir dengan lembut.
-export function useGulirHalus(ref, siapkan, jumlahAdegan = 0) {
+// Posisi adegan mengikuti gulir halaman. Pada layar sentuh, gambar dirender
+// ketika posisi berubah agar browser tetap leluasa menangani gulir alami.
+export function useGulirHalus(ref, siapkan) {
   useEffect(() => {
     const el = ref.current
+    if (!el) return
     const tenang = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const sentuh = window.matchMedia('(pointer: coarse)').matches
     const { gambar, buang } = siapkan(el)
     let nilai = null
     let lalu = 0
+    let waktuAdegan = 0
     let frame = 0
-    let sentuhanAwal = null
-    let timerJepret = 0
+    let terlihat = true
+
+    const jadwalkan = () => {
+      if (!frame && terlihat) frame = requestAnimationFrame(putar)
+    }
+
     const putar = (waktu) => {
-      frame = requestAnimationFrame(putar)
-      const dt = Math.min((waktu - lalu) / 1000, 0.05)
+      frame = 0
+      if (!terlihat) return
+      if (sentuh && lalu && waktu - lalu < 1000 / 30) {
+        jadwalkan()
+        return
+      }
+      const dt = lalu ? Math.min((waktu - lalu) / 1000, 0.05) : 1 / 60
       lalu = waktu
+      waktuAdegan += dt
       const { top, height } = el.getBoundingClientRect()
       if (top > window.innerHeight || top + height < 0) return
-      const tuju = batas(-top / (height - window.innerHeight))
+      const tuju = batas(-top / Math.max(1, height - window.innerHeight))
       if (nilai === null || tenang) nilai = tuju
-      else nilai += (tuju - nilai) * (1 - Math.exp(-dt * (sentuh ? 18 : 6)))
-      gambar(nilai, waktu / 1000)
+      else nilai += (tuju - nilai) * (1 - Math.exp(-dt * (sentuh ? 24 : 6)))
+      gambar(nilai, waktuAdegan)
+      if ((!sentuh && !tenang) || Math.abs(tuju - nilai) > 0.0005) jadwalkan()
     }
 
-    const mulaiSentuh = (event) => {
-      if (!sentuh || jumlahAdegan < 2 || !event.touches?.length) return
-      const { top, height } = el.getBoundingClientRect()
-      if (top > window.innerHeight * 0.65 || top + height < window.innerHeight * 0.35) return
-      const posisi = batas(-top / (height - window.innerHeight)) * (jumlahAdegan - 1)
-      const touch = event.touches[0]
-      sentuhanAwal = { y: touch.clientY, waktu: performance.now(), adegan: Math.round(posisi) }
-      window.clearTimeout(timerJepret)
-    }
-
-    const selesaiSentuh = (event) => {
-      if (!sentuh || !sentuhanAwal || !event.changedTouches?.length) return
-      const awal = sentuhanAwal
-      sentuhanAwal = null
-      const jarak = event.changedTouches[0].clientY - awal.y
-      if (performance.now() - awal.waktu > 500 || Math.abs(jarak) < 32) return
-
-      const arah = jarak < 0 ? 1 : -1
-      const adegan = awal.adegan + arah
-      if (adegan < 0 || adegan >= jumlahAdegan) return
-
-      timerJepret = window.setTimeout(() => {
-        const { top, height } = el.getBoundingClientRect()
-        const langkah = (height - window.innerHeight) / (jumlahAdegan - 1)
-        window.scrollTo({
-          top: window.scrollY + top + langkah * adegan,
-          behavior: tenang ? 'auto' : 'smooth',
-        })
-      }, 60)
-    }
-
-    el.addEventListener('touchstart', mulaiSentuh, { passive: true })
-    el.addEventListener('touchend', selesaiSentuh, { passive: true })
-    frame = requestAnimationFrame(putar)
+    const pengamat = new IntersectionObserver(([entry]) => {
+      terlihat = entry.isIntersecting
+      lalu = 0
+      if (terlihat) jadwalkan()
+      else {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+    }, { rootMargin: '100px' })
+    pengamat.observe(el)
+    window.addEventListener('scroll', jadwalkan, { passive: true })
+    window.addEventListener('resize', jadwalkan)
+    jadwalkan()
     return () => {
+      pengamat.disconnect()
       cancelAnimationFrame(frame)
-      window.clearTimeout(timerJepret)
-      el.removeEventListener('touchstart', mulaiSentuh)
-      el.removeEventListener('touchend', selesaiSentuh)
+      window.removeEventListener('scroll', jadwalkan)
+      window.removeEventListener('resize', jadwalkan)
       buang?.()
     }
-  }, [ref, siapkan, jumlahAdegan])
+  }, [ref, siapkan])
 }

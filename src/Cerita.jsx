@@ -65,13 +65,13 @@ const kanan = `${bawah} md:top-1/2 md:right-[6vw] md:-mt-10 md:max-w-xs`
 
 export default function Cerita() {
   const ref = useRef(null)
-  useGulirHalus(ref, siapkan, ADEGAN)
+  useGulirHalus(ref, siapkan)
   const tipis = produk[0].tebal
   const fotoHero = usaha.fotoHero || '/foto/kulit-bulat-640.webp'
   const fotoHeroBawaan = fotoHero.startsWith('/foto/')
 
   return (
-    <section ref={ref} id="cerita" className="group !scroll-mt-0 h-[540svh] md:h-[780vh]">
+    <section ref={ref} id="cerita" className="group !scroll-mt-0 h-[320svh] md:h-[780vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="latar absolute inset-0" />
         <img
@@ -82,7 +82,7 @@ export default function Cerita() {
           fetchPriority="high"
           className="pointer-events-none absolute top-[44%] left-1/2 aspect-square w-[min(58vw,18rem)] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover shadow-2xl shadow-black/50 transition-opacity duration-1000 group-data-siap:opacity-0 md:landscape:top-1/2 md:landscape:left-[68%] md:landscape:w-[min(36vw,26rem)]"
         />
-        <canvas aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000 group-data-siap:opacity-100" />
+        <canvas aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000 group-data-siap:opacity-100" />
 
         <Teks className="flex flex-col justify-between px-5 pt-20 pb-20 md:landscape:justify-center md:px-[6vw] md:landscape:pb-10">
           <h1>

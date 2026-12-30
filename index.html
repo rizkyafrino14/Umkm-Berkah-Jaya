@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#120f0d" />
+    <meta name="theme-color" content="#F4F7F2" />
+    <script>
+      try {
+        const tema = localStorage.getItem('tema')
+        if (tema === 'gelap') delete document.documentElement.dataset.tema
+        else document.documentElement.dataset.tema = tema === 'terang' ? 'kopi' : ['kopi', 'terracotta', 'daun'].includes(tema) ? tema : 'daun'
+      } catch {
+        document.documentElement.dataset.tema = 'daun'
+      }
+    </script>
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <!--seo-->

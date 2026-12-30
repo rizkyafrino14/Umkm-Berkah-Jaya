@@ -38,7 +38,7 @@ const menuMobile = [
 function Header({ tema, setTema }) {
   const [buka, setBuka] = useState(false)
   const desktop = useMedia('(min-width: 1024px)')
-  const shrunk = useScrollShrink({ active: desktop })
+  const shrunk = useScrollShrink()
   const ringkas = shrunk && !buka
 
   // Tutup drawer saat layar melebar ke desktop.
@@ -59,13 +59,10 @@ function Header({ tema, setTema }) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-40 px-4 md:top-4 md:px-6">
       <div
-        className={`pointer-events-auto mx-auto flex h-14 w-full items-center overflow-hidden rounded-full border border-garis bg-arang/90 shadow-lg backdrop-blur-md transition-[max-width,padding,gap,box-shadow] duration-300 ease-halus ${
-          ringkas
-            ? 'max-w-[13.5rem] justify-center gap-0 px-4'
-            : 'max-w-6xl justify-between gap-2 px-4 md:px-5'
-        }`}
+        className="bj-nav-bar pointer-events-auto mx-auto h-14 overflow-hidden rounded-full border border-garis bg-arang/90 shadow-lg backdrop-blur-md"
+        data-compact={ringkas}
       >
-        <a href="#atas" className="inline-flex shrink-0 items-center gap-2.5 font-hias text-xl font-semibold whitespace-nowrap md:text-2xl">
+        <a href="#atas" className="bj-nav-brand inline-flex items-center gap-2.5 font-hias text-xl font-semibold whitespace-nowrap md:text-2xl">
           <img src={usaha.logo || '/logo-bj.png'} alt="" width="34" height="34" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9" />
           <span>{usaha.nama}</span>
         </a>
@@ -73,11 +70,7 @@ function Header({ tema, setTema }) {
         <div
           aria-hidden={ringkas || undefined}
           inert={ringkas ? true : undefined}
-          className={`flex min-w-0 items-center gap-2 transition-[max-width,opacity,transform] duration-300 ease-halus ${
-            ringkas
-              ? 'pointer-events-none max-w-0 -translate-x-1 opacity-0'
-              : 'max-w-[52rem] translate-x-0 opacity-100'
-          }`}
+          className="bj-nav-controls flex items-center gap-2"
         >
           <nav
             aria-label="Menu utama"

@@ -11,10 +11,14 @@ export const daftarTema = [
 const idValid = new Set(daftarTema.map((t) => t.id))
 
 export function bacaTemaAwal() {
-  if (typeof window === 'undefined') return 'gelap'
-  const simpan = window.localStorage.getItem('tema')
-  if (simpan === 'terang') return 'kopi'
-  return idValid.has(simpan) ? simpan : 'gelap'
+  if (typeof window === 'undefined') return 'daun'
+  try {
+    const simpan = window.localStorage.getItem('tema')
+    if (simpan === 'terang') return 'kopi'
+    return idValid.has(simpan) ? simpan : 'daun'
+  } catch {
+    return 'daun'
+  }
 }
 
 export function terapkanTema(tema) {
@@ -32,7 +36,7 @@ export function useTema() {
   useEffect(() => {
     terapkanTema(tema)
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('tema', tema)
+      try { window.localStorage.setItem('tema', tema) } catch { /* Penyimpanan bisa dinonaktifkan. */ }
     }
   }, [tema])
 

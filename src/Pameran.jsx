@@ -26,9 +26,9 @@ function siapkan(el) {
 // Foto bergeser mendatar mengikuti gulir, dengan tulisan besar di belakangnya.
 export default function Pameran() {
   const ref = useRef(null)
-  useGulirHalus(ref, siapkan, pameran.length)
+  useGulirHalus(ref, siapkan)
   return (
-    <section ref={ref} id="kreasi" className="!scroll-mt-0 h-[250svh] bg-kopi md:h-[375vh]">
+    <section ref={ref} id="kreasi" className="!scroll-mt-0 h-[200svh] bg-kopi md:h-[375vh]">
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden portrait:pt-44 landscape:pt-20">
         <h2 className="absolute top-24 inset-x-5 text-center text-4xl leading-none font-semibold md:inset-x-auto md:left-[6vw] md:text-left">
           {konten.judulGaleri}

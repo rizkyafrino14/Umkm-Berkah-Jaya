@@ -229,8 +229,9 @@ function buatTalenan() {
 }
 
 export function buatAdegan(kanvas) {
+  const layarSentuh = window.matchMedia('(pointer: coarse)').matches
   const renderer = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, layarSentuh ? 1.25 : 2))
   renderer.shadowMap.enabled = true
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
@@ -244,7 +245,7 @@ export function buatAdegan(kanvas) {
   const utama = new THREE.DirectionalLight('#ffdcb0', 2.6)
   utama.position.set(-3.5, 5, 3)
   utama.castShadow = true
-  utama.shadow.mapSize.set(2048, 2048)
+  utama.shadow.mapSize.set(layarSentuh ? 1024 : 2048, layarSentuh ? 1024 : 2048)
   utama.shadow.camera.left = utama.shadow.camera.bottom = -4
   utama.shadow.camera.right = utama.shadow.camera.top = 4
   utama.shadow.bias = -0.0004

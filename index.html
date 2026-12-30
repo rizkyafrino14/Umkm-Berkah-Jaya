@@ -6,7 +6,9 @@
     <meta name="theme-color" content="#F4F7F2" />
     <script>
       try {
-        const tema = localStorage.getItem('tema')
+        const baru = localStorage.getItem('berkah-jaya-tema-v2')
+        const lama = localStorage.getItem('tema')
+        const tema = baru || (lama === 'gelap' ? 'daun' : lama)
         if (tema === 'gelap') delete document.documentElement.dataset.tema
         else document.documentElement.dataset.tema = tema === 'terang' ? 'kopi' : ['kopi', 'terracotta', 'daun'].includes(tema) ? tema : 'daun'
       } catch {

@@ -9,11 +9,14 @@ export const daftarTema = [
 ]
 
 const idValid = new Set(daftarTema.map((t) => t.id))
+const kunciTema = 'berkah-jaya-tema-v2'
 
 export function bacaTemaAwal() {
   if (typeof window === 'undefined') return 'daun'
   try {
-    const simpan = window.localStorage.getItem('tema')
+    const baru = window.localStorage.getItem(kunciTema)
+    const lama = window.localStorage.getItem('tema')
+    const simpan = baru || (lama === 'gelap' ? 'daun' : lama)
     if (simpan === 'terang') return 'kopi'
     return idValid.has(simpan) ? simpan : 'daun'
   } catch {
@@ -36,7 +39,7 @@ export function useTema() {
   useEffect(() => {
     terapkanTema(tema)
     if (typeof window !== 'undefined') {
-      try { window.localStorage.setItem('tema', tema) } catch { /* Penyimpanan bisa dinonaktifkan. */ }
+      try { window.localStorage.setItem(kunciTema, tema) } catch { /* Penyimpanan bisa dinonaktifkan. */ }
     }
   }, [tema])
 

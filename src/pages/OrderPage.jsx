@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import PageShell, { Spinner } from './PageShell.jsx'
+import OrderReceipt, { ReceiptPrintPreview } from './OrderReceipt.jsx'
 import { api, formatRp } from '../lib/api.js'
-import { usaha } from '../data.js'
 
 const KATEGORI_LABEL = {
   semua: 'Semua',
@@ -19,6 +19,7 @@ function formatTanggalSekarang(date = new Date()) {
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit',
+      timeZone: 'Asia/Jakarta',
     }).format(date)
   } catch {
     return date.toLocaleString('id-ID')
@@ -44,6 +45,7 @@ export default function OrderPage() {
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [printPreview, setPrintPreview] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -91,6 +93,18 @@ export default function OrderPage() {
   const qty = Math.max(1, Math.min(1000, Number(form.quantity) || 1))
   const estimasiTotal = selectedProduct ? selectedProduct.harga * qty : 0
   const tanggalCetak = useMemo(() => formatTanggalSekarang(), [result])
+  const receipt = result ? {
+    date: tanggalCetak,
+    code: result.data.order_code,
+    customer: result.data.customer_name,
+    phone: form.phone,
+    address: form.address,
+    status: result.data.status,
+    product: result.data.product_name,
+    quantity: result.data.quantity,
+    total: result.data.total_price,
+    notes: form.notes,
+  } : null
 
   const setQty = (next) => {
     const clamped = Math.max(1, Math.min(1000, Number(next) || 1))
@@ -129,6 +143,7 @@ export default function OrderPage() {
   }
 
   const resetForm = () => {
+    setPrintPreview(false)
     setResult(null)
     setError('')
     setCopied(false)
@@ -154,59 +169,8 @@ export default function OrderPage() {
       {result ? (
         <div className="bj-fade-in mx-auto grid max-w-4xl gap-6 md:grid-cols-[380px_1fr] md:items-start">
           {/* Struk yang siap dicetak */}
-          <div className="struk-cetak rounded-3xl border border-dashed border-garis bg-arang p-6 text-krem shadow-xl">
-            <div className="border-b border-dashed border-garis pb-4 text-center">
-              <p className="font-hias text-2xl font-semibold tracking-wide">{usaha.nama}</p>
-              <p className="text-[11px] text-krem/60">{usaha.kota} · Struk Verifikasi Pesanan</p>
-              <p className="mt-1.5 text-[11px] text-krem/70">{tanggalCetak} WIB</p>
-            </div>
-
-            <div className="space-y-1.5 border-b border-dashed border-garis py-4 text-xs">
-              <div className="flex justify-between gap-2">
-                <span className="text-krem/60">Kode</span>
-                <span className="font-semibold text-aksen tabular-nums">{result.data.order_code}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-krem/60">Pemesan</span>
-                <span className="text-right font-medium">{result.data.customer_name}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-krem/60">No. HP</span>
-                <span className="tabular-nums">{form.phone}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-krem/60">Status</span>
-                <span className="font-semibold">{result.data.status}</span>
-              </div>
-            </div>
-
-            <div className="border-b border-dashed border-garis py-4 text-xs">
-              <p className="mb-2 text-[10px] font-semibold tracking-[0.14em] text-krem/55 uppercase">Detail Order</p>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-medium text-krem">{result.data.product_name}</p>
-                  <p className="text-krem/60">{result.data.quantity} pak</p>
-                </div>
-                <p className="font-semibold tabular-nums">{formatRp(result.data.total_price)}</p>
-              </div>
-              {form.notes && (
-                <p className="mt-2 rounded-lg bg-kopi/50 px-2.5 py-1.5 text-[11px] text-krem/70">
-                  Catatan: {form.notes}
-                </p>
-              )}
-            </div>
-
-            <div className="flex items-baseline justify-between pt-4">
-              <span className="text-xs font-medium text-krem/70 uppercase">Total</span>
-              <span className="font-hias text-3xl font-semibold text-aksen tabular-nums">
-                {formatRp(result.data.total_price)}
-              </span>
-            </div>
-
-            <p className="mt-4 text-center text-[10px] text-krem/50">
-              Tunjukkan struk ini saat pengambilan pesanan untuk verifikasi.
-            </p>
-          </div>
+          {!printPreview && <OrderReceipt {...receipt} />}
+          {printPreview && <ReceiptPrintPreview receipt={receipt} onClose={() => setPrintPreview(false)} />}
 
           {/* Panel aksi */}
           <div className="no-print bj-card space-y-5 p-6 sm:p-8">
@@ -221,10 +185,10 @@ export default function OrderPage() {
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={() => setPrintPreview(true)}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-aksen px-6 text-sm font-semibold text-kopi shadow-sm transition-[transform,filter] duration-200 ease-halus hover:brightness-110 active:scale-[0.98]"
               >
-                Cetak Struk
+                Pratinjau Cetak
               </button>
               <button
                 type="button"
@@ -437,31 +401,12 @@ export default function OrderPage() {
             </div>
           </div>
 
-          {/* Kolom kanan: Pratinjau Struk & Invoice gaya Hiddenfolk */}
+          {/* Pratinjau struk dan pengaturan jumlah */}
           <aside className="space-y-4 lg:sticky lg:top-24">
-            <div className="rounded-3xl border border-dashed border-garis bg-arang p-5 shadow-lg">
-              <div className="border-b border-dashed border-garis pb-3 text-center">
-                <p className="font-hias text-xl font-semibold tracking-wide">{usaha.nama}</p>
-                <p className="text-[11px] text-krem/55">Pratinjau Struk Pesanan</p>
-                <p className="mt-1 text-[10px] text-krem/60">{tanggalCetak} WIB</p>
-              </div>
-
-              <div className="border-b border-dashed border-garis py-4 text-xs">
-                <p className="mb-2 text-[10px] font-semibold tracking-[0.14em] text-krem/55 uppercase">Order</p>
-                {selectedProduct ? (
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-medium text-krem">{selectedProduct.nama}</p>
-                      <p className="text-krem/60">{qty} pak × {formatRp(selectedProduct.harga)}</p>
-                    </div>
-                    <p className="font-semibold text-krem tabular-nums">{formatRp(estimasiTotal)}</p>
-                  </div>
-                ) : (
-                  <p className="text-krem/50">Belum ada produk dipilih.</p>
-                )}
-
+            <OrderReceipt preview date={tanggalCetak} product={selectedProduct?.nama} quantity={qty} total={estimasiTotal} />
+            <div className="bj-card rounded-2xl p-4">
                 {selectedProduct && (
-                  <div className="mt-4 flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] text-krem/60">Ubah jumlah</span>
                     <div className="inline-flex items-center gap-1.5 rounded-full border border-garis bg-kopi/50 p-1">
                       <button
@@ -492,14 +437,6 @@ export default function OrderPage() {
                     </div>
                   </div>
                 )}
-              </div>
-
-              <div className="flex items-baseline justify-between pt-4">
-                <span className="text-xs font-medium text-krem/70">Total</span>
-                <span className="font-hias text-3xl font-semibold text-aksen tabular-nums">
-                  {formatRp(estimasiTotal)}
-                </span>
-              </div>
             </div>
 
             <button

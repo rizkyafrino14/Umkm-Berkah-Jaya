@@ -350,26 +350,140 @@ html[data-tema='daun'] .bj-krem-strip {
   border-bottom: 1px solid rgb(244 247 242 / 0.16);
 }
 
+/* Struk memakai warna kertas gading dan tinta hijau daun. */
+.order-receipt {
+  --receipt-ink: #234229;
+  --receipt-muted: #596b55;
+  --receipt-line: #c8cbb4;
+  color: var(--receipt-ink);
+  background: #fff9ed;
+  border: 1px solid #d9d2ba;
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 1.65rem);
+  box-shadow: 0 14px 32px rgb(35 50 30 / 0.12), inset 0 0 0 4px #f5eddb;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.receipt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--receipt-ink);
+}
+.receipt-brand { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.receipt-brand img { width: 2.75rem; height: 2.75rem; object-fit: contain; flex: none; }
+.receipt-name { font-family: var(--font-hias); font-size: 1.75rem; font-weight: 600; line-height: 1; }
+.receipt-location { margin-top: 0.25rem; color: var(--receipt-muted); font-size: 0.7rem; }
+.receipt-kukusan { width: 4.25rem; height: auto; flex: none; color: #547346; }
+.receipt-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 1.1rem 0 0.8rem; }
+.receipt-eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--receipt-muted); }
+.receipt-heading h2 { font-family: var(--font-hias); font-size: 1.85rem; font-weight: 600; line-height: 1.1; }
+.receipt-status { border: 1px solid #a6b89a; border-radius: 999px; background: #e5eddc; padding: 0.3rem 0.65rem; font-size: 0.65rem; font-weight: 600; text-align: center; }
+.receipt-meta { display: grid; gap: 0.5rem; padding: 0.6rem 0 1rem; }
+.receipt-meta > div, .receipt-item, .receipt-total { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.receipt-meta span, .receipt-item span, .receipt-empty { color: var(--receipt-muted); font-size: 0.75rem; }
+.receipt-meta strong { text-align: right; font-size: 0.78rem; font-weight: 600; }
+.receipt-items { border-top: 1px dashed var(--receipt-line); border-bottom: 1px dashed var(--receipt-line); padding: 1rem 0; }
+.receipt-item { margin-top: 0.65rem; }
+.receipt-item > div { display: grid; gap: 0.2rem; }
+.receipt-item > strong, .receipt-total strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.receipt-empty, .receipt-note { margin-top: 0.6rem; }
+.receipt-note { color: var(--receipt-muted); font-size: 0.75rem; }
+.receipt-total { padding: 1rem 0; }
+.receipt-total span { font-weight: 600; font-size: 0.8rem; }
+.receipt-total strong { font-family: var(--font-hias); font-size: 2rem; line-height: 1; font-weight: 700; }
+.receipt-footer { display: flex; align-items: center; justify-content: center; gap: 0.4rem; border-top: 1px solid var(--receipt-line); padding-top: 0.8rem; color: var(--receipt-muted); font-size: 0.68rem; text-align: center; }
+.receipt-footer span { color: #78916a; font-size: 0.5rem; }
+
+.receipt-print-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: rgb(15 25 17 / 0.65);
+}
+.receipt-print-dialog {
+  width: min(100%, 28rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: #f4f7f2;
+  color: #234229;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.22);
+}
+.receipt-print-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.receipt-print-actions h2 { font-size: 1.5rem; line-height: 1.1; }
+.receipt-print-actions p { font-size: 0.75rem; line-height: 1.4; color: #52654f; }
+.receipt-print-actions button {
+  flex: none;
+  border: 1px solid #a6b89a;
+  border-radius: 999px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #234229;
+  background: #e3ece0;
+}
+.receipt-print-actions:last-child button { background: #2f6b3b; color: white; border-color: #2f6b3b; }
+
 /* Cetak struk pesanan: hanya tampilkan area .struk-cetak */
 @media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: white !important; overflow: visible !important; }
   body * {
     visibility: hidden !important;
+  }
+  body *:not(:has(.struk-cetak)):not(.struk-cetak):not(.struk-cetak *) {
+    display: none !important;
+  }
+  body :has(.struk-cetak) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+    background: white !important;
   }
   .struk-cetak,
   .struk-cetak * {
     visibility: visible !important;
   }
   .struk-cetak {
-    position: fixed !important;
-    inset: 0 !important;
+    --receipt-ink: #111111;
+    --receipt-muted: #333333;
+    --receipt-line: #777777;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
     width: 100% !important;
-    max-width: 380px !important;
-    margin: 0 auto !important;
-    padding: 24px !important;
+    max-width: 80mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
     background: #ffffff !important;
     color: #111111 !important;
-    border: 1px dashed #333333 !important;
+    border: 1px solid #333333 !important;
     border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .struk-cetak * {
+    color: #111111 !important;
+    background: transparent !important;
     box-shadow: none !important;
   }
   .no-print {

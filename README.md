@@ -56,7 +56,7 @@ Tim melakukan observasi ke Berkah Jaya pada **15 Desember 2026** untuk menggali 
 
 | Untuk siapa | Fitur |
 | --- | --- |
-| **Pelanggan** | Melihat katalog dan harga, menghitung kebutuhan, mengirim pesanan, memperoleh kode pesanan, dan melacak statusnya. |
+| **Pelanggan** | Melihat katalog dan harga, menghitung kebutuhan, mengirim pesanan, memperoleh kode pesanan, membuka pratinjau struk, mencetak atau menyimpan PDF, dan melacak statusnya. |
 | **Calon reseller** | Mengirim informasi usaha, kontak, kota, dan perkiraan kebutuhan produk melalui formulir kemitraan. |
 | **Pemilik usaha** | Mengelola produk, harga, foto, stok, pesanan, pengajuan reseller, dan konten website melalui CMS. |
 
@@ -76,6 +76,10 @@ Kredensial tidak dicantumkan di README karena repository dapat dilihat publik. J
 | Anggota | Ali Hafizh Adika |
 | Guru pembimbing | Imam Muthohar, S.Pd.Kom |
 | Sekolah | SMK Negeri Tengaran |
+
+### Pratinjau dan cetak struk
+
+Setelah pesanan disimpan, pelanggan dapat membuka **Pratinjau Cetak** untuk melihat kode, rincian produk, dan total. Tombol **Cetak / Simpan PDF** membuka dialog cetak browser. Struk menggunakan desain dengan logo Berkah Jaya dan ilustrasi kukusan.
 
 ## Teknologi dan arsitektur
 

@@ -47,6 +47,9 @@ async function request(path, options = {}) {
 
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
+    if (res.status === 404 && /^The route .+ could not be found\.?$/i.test(String(data?.message || ''))) {
+      throw new Error('Endpoint ini belum tersedia di backend hosting. Perbarui route Laravel, lalu jalankan php artisan optimize:clear di folder backend.')
+    }
     const firstError =
       data?.errors && Object.values(data.errors).flat()[0]
     throw new Error(firstError || data?.message || `Permintaan gagal (${res.status}).`)

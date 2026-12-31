@@ -37,7 +37,6 @@ const labelsKonten = {
 
 const contentGroups = [
   { id: 'identity', label: 'Identitas usaha', summary: 'Nama, kontak, logo, alamat, dan jam usaha.' },
-  { id: 'seo', label: 'SEO & domain', summary: 'Alamat website, verifikasi, dan indeks mesin pencari.' },
   { id: 'home', label: 'Halaman utama', summary: 'Teks pembuka, katalog, lumpia, dan ajakan pesan.' },
   { id: 'story', label: 'Cerita usaha', summary: 'Cerita pembuka dan perjalanan Berkah Jaya.' },
   { id: 'media', label: 'Media & galeri', summary: 'Judul dan foto kreasi yang ditampilkan.' },
@@ -96,17 +95,6 @@ export default function SiteContentEditor({ value, onChange, onUploadImage, savi
             <Field label="Tautan peta" value={value.usaha.peta} required={false} onChange={(v) => update('usaha', 'peta', v)} />
           </div>
           <PhotoField label="Logo usaha" value={value.usaha.logo} kind="logo" help="Dipakai di header dan footer." onChange={(url) => update('usaha', 'logo', url)} onUpload={onUploadImage} />
-        </Section>}
-
-        {activeGroup === 'seo' && <Section title="SEO dan domain" description="Pengaturan nama domain dan verifikasi situs di Google Search Console.">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Alamat website" value={value.usaha.url} required={false} onChange={(v) => update('usaha', 'url', v)} />
-            <Field label="Kode verifikasi Google" value={value.usaha.verifikasiGoogle} required={false} onChange={(v) => update('usaha', 'verifikasiGoogle', v)} />
-          </div>
-          <label className="flex items-start gap-3 border-t border-garis pt-4 text-xs text-krem/75">
-            <input type="checkbox" checked={Boolean(value.usaha.contoh)} onChange={(event) => update('usaha', 'contoh', event.target.checked)} className="mt-0.5 accent-[var(--aksen)]" />
-            <span>Tandai website sebagai contoh agar mesin pencari tidak mengindeksnya.</span>
-          </label>
         </Section>}
 
         {(activeGroup === 'home' || activeGroup === 'story' || activeGroup === 'media' || activeGroup === 'recipes' || activeGroup === 'help') && <Section title={contentGroups.find((group) => group.id === activeGroup)?.label || 'Konten'} description="Teks yang tampil di bagian website ini.">

@@ -64,9 +64,13 @@ Website juga menyediakan resep, tips penyimpanan, FAQ, beberapa pilihan tema, se
 
 ## Login dashboard admin
 
-Buka [halaman admin](https://berkahjaya.rplxsata.com/#/admin). Akun admin dibuat dari nilai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `backend/.env`; tidak ada akun atau password default. Password harus berisi minimal 16 karakter.
+Buka [halaman admin](https://berkahjaya.rplxsata.com/#/admin) dan gunakan akun demo berikut untuk mencoba dashboard.
 
-Kredensial tidak dicantumkan di README karena repository dapat dilihat publik. Jika akun belum dibuat atau perlu diperbarui, isi variabel tersebut di `.env`, lalu jalankan `php artisan db:seed --class=AdminUserSeeder --force` dari folder backend.
+| Email | Password |
+| --- | --- |
+| `admin@berkahjaya.id` | `berkahjaya_dimsum26` |
+
+Akun harus tersedia di database backend yang sedang dipakai website. Jika login gagal, atur `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `backend/.env`, lalu jalankan `php artisan db:seed --class=AdminUserSeeder --force` dari folder backend.
 
 ### Tim
 
